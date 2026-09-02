@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phan Rang Quê Hương Tôi | Xem trước giao diện</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa',
+            500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a', 950: '#172554'
+          },
+          accent: {
+            50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24',
+            500: '#f59e0b', 600: '#d97706', 700: '#b45309'
+          }
+        },
+        fontFamily: {
+          sans: ['"Be Vietnam Pro"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #f8fafc; color: #0f172a; }
+  .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); }
+  .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+</head>
+<body class="min-h-full flex flex-col font-sans">
+
+  <!-- Preview badge -->
+  <div class="fixed bottom-4 right-4 z-50 bg-gray-900 text-white text-xs px-3 py-2 rounded-full shadow-lg opacity-90">
+    <span data-i18n="previewBadge">Bản xem trước tĩnh — không phải bản chạy thật của Next.js</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 w-full glass border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center shrink-0">
+          <span class="text-white font-bold text-lg">P</span>
+        </div>
+        <span class="text-lg md:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-brand-600 to-accent-500 line-clamp-1">
+          Phan Rang Quê Hương Tôi
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 font-medium">
+        <a href="#tin-tuc" class="text-gray-700 hover:text-brand-600 transition-colors" data-i18n="navTinTuc">Tin Tức</a>
+        <a href="#bai-viet" class="text-gray-700 hover:text-brand-600 transition-colors" data-i18n="navBaiViet">Bài Viết</a>
+        <a href="#dia-danh" class="text-gray-700 hover:text-brand-600 transition-colors" data-i18n="navDiaDanh">Cẩm Nang Du Lịch</a>
+        <a href="#dac-san" class="text-gray-700 hover:text-brand-600 transition-colors" data-i18n="navDacSan">Đặc Sản</a>
+        <a href="#dich-vu" class="text-gray-700 hover:text-brand-600 transition-colors" data-i18n="navDichVu">Dịch Vụ</a>
+        <a href="#rao-vat" class="text-gray-700 hover:text-brand-600 transition-colors" data-i18n="navRaoVat">Rao Vặt</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center rounded-full border border-gray-200 text-xs font-semibold overflow-hidden shrink-0" aria-label="Chuyển ngôn ngữ / Switch language">
+          <button type="button" data-lang-btn="vi" class="lang-btn px-2.5 py-1.5 transition-colors bg-brand-600 text-white">VI</button>
+          <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1.5 transition-colors bg-transparent text-gray-500 hover:text-brand-600">EN</button>
+        </div>
+        <a href="#dang-tin" class="hidden lg:flex bg-accent-500 hover:bg-accent-600 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm" data-i18n="navDangTin">
+          Đăng tin miễn phí
+        </a>
+        <button class="text-gray-700 hover:text-brand-600 p-2 rounded-full hover:bg-gray-100 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+        <button class="lg:hidden text-gray-700 p-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+    <!-- Hero -->
+    <section class="relative w-full h-[500px] flex items-center justify-center bg-brand-900 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-800 to-brand-600 opacity-90"></div>
+      <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542361345-89e58247f2d5?q=80&w=2070')] bg-cover bg-center mix-blend-overlay opacity-30"></div>
+
+      <div class="relative z-10 w-full max-w-5xl mx-auto px-4 flex flex-col items-center text-center">
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+          <span data-i18n="heroKham">Khám phá</span> <span class="text-accent-400" data-i18n="heroPhanRang">Phan Rang</span>
+        </h1>
+        <p class="text-lg md:text-xl text-brand-50 mb-10 max-w-2xl drop-shadow-md" data-i18n="heroSubtitle">
+          Cổng thông tin, dịch vụ và rao vặt uy tín nhất dành cho cộng đồng địa phương và du khách.
+        </p>
+
+        <div class="glass p-2 rounded-full w-full max-w-3xl flex items-center shadow-xl">
+          <div class="pl-4 pr-2 text-brand-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <input type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Tìm kiếm dịch vụ, rao vặt, địa danh..."
+            class="flex-1 bg-transparent border-none outline-none py-3 px-2 text-gray-800 placeholder-gray-500" />
+          <button class="bg-accent-500 hover:bg-accent-600 transition-colors text-white px-6 py-3 rounded-full font-medium shadow-md" data-i18n="searchButton">
+            Tìm kiếm
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto w-full px-4 py-16 space-y-24">
+
+      <!-- Quick categories -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 -mt-24 relative z-20">
+        <a href="#dia-danh" class="glass bg-white/90 p-8 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-lg group">
+          <div class="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mb-4 text-brand-600 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-brand-900 mb-2" data-i18n="qcDiaDanhTitle">Cẩm nang Địa danh</h3>
+          <p class="text-gray-600 text-sm" data-i18n="qcDiaDanhDesc">Khám phá các điểm đến du lịch, văn hóa và ẩm thực.</p>
+        </a>
+
+        <a href="#dac-san" class="glass bg-white/90 p-8 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-lg group">
+          <div class="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mb-4 text-brand-600 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l1.5 4M18 2l-1.5 4M6 6h12l-1 14H7L6 6z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-brand-900 mb-2" data-i18n="qcDacSanTitle">Đặc sản</h3>
+          <p class="text-gray-600 text-sm" data-i18n="qcDacSanDesc">Nho, táo, hải sản khô, rượu vang Ninh Thuận chính gốc.</p>
+        </a>
+
+        <a href="#dich-vu" class="glass bg-white/90 p-8 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-lg group">
+          <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mb-4 text-accent-600 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M3 9h18v10H3z"/><path d="M9 19v-5h6v5"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-brand-900 mb-2" data-i18n="qcDichVuTitle">Dịch vụ</h3>
+          <p class="text-gray-600 text-sm" data-i18n="qcDichVuDesc">Nhà hàng, khách sạn, tour du lịch đã được xác thực.</p>
+        </a>
+
+        <a href="#rao-vat" class="glass bg-white/90 p-8 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300 shadow-lg group">
+          <div class="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mb-4 text-brand-600 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-brand-900 mb-2" data-i18n="qcRaoVatTitle">Rao vặt & Mua bán</h3>
+          <p class="text-gray-600 text-sm" data-i18n="qcRaoVatDesc">Mua bán đồ cũ, bất động sản, việc làm tại địa phương.</p>
+        </a>
+      </section>
+
+      <!-- Tin tức mới nhất -->
+      <section id="tin-tuc">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl font-bold text-brand-900" data-i18n="secTinTuc">Tin tức mới nhất</h2>
+          <a href="#" class="text-brand-600 hover:text-brand-800 flex items-center font-medium"><span data-i18n="xemTatCa">Xem tất cả</span>&nbsp;→</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1508515053963-93ef3a8a6fbd?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-brand-900/90 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="news1Cat">Đô thị</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 line-clamp-2 text-gray-900" data-i18n="news1Title">Ninh Thuận khởi công nâng cấp tuyến đường ven biển Bình Tiên - Vĩnh Hy</h3>
+              <p class="text-gray-600 text-sm line-clamp-2 mb-3" data-i18n="news1Desc">Dự án mở rộng mặt đường và gia cố taluy nhằm đảm bảo an toàn giao thông và thúc đẩy du lịch ven biển phía Bắc tỉnh.</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100">
+                <span class="pt-3">Cổng TTĐT Ninh Thuận</span><span class="pt-3">01/07/2026</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-brand-900/90 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="news2Cat">Sự kiện</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 line-clamp-2 text-gray-900" data-i18n="news2Title">Lễ hội Nho và Vang Ninh Thuận 2026 sẽ diễn ra vào đầu tháng 8</h3>
+              <p class="text-gray-600 text-sm line-clamp-2 mb-3" data-i18n="news2Desc">Sự kiện thường niên quy tụ hàng chục gian hàng đặc sản, hứa hẹn thu hút đông đảo du khách trong và ngoài tỉnh.</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100">
+                <span class="pt-3">Sở VH-TT&DL Ninh Thuận</span><span class="pt-3">30/06/2026</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-brand-900/90 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="news3Cat">Thông báo</span>
+              <span class="absolute top-3 right-3 flex items-center gap-1 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded-md shadow">🔥 <span data-i18n="newsUrgent">Nóng</span></span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 line-clamp-2 text-gray-900" data-i18n="news3Title">Thông báo lịch cắt điện luân phiên tại một số phường TP. Phan Rang - Tháp Chàm</h3>
+              <p class="text-gray-600 text-sm line-clamp-2 mb-3" data-i18n="news3Desc">Điện lực Ninh Thuận thông báo tạm ngừng cấp điện để bảo trì lưới điện tại các phường Đài Sơn, Phủ Hà, Mỹ Hương.</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100">
+                <span class="pt-3">Điện lực Ninh Thuận</span><span class="pt-3">29/06/2026</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-brand-900/90 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="news4Cat">Kinh tế</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 line-clamp-2 text-gray-900" data-i18n="news4Title">Ninh Thuận đón lượng khách du lịch tăng mạnh dịp hè 2026</h3>
+              <p class="text-gray-600 text-sm line-clamp-2 mb-3" data-i18n="news4Desc">Các điểm đến như Vĩnh Hy, Hang Rái, đồi cát Nam Cương ghi nhận lượng khách tăng hơn 30% so với cùng kỳ.</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100">
+                <span class="pt-3">PhanRang.vn tổng hợp</span><span class="pt-3">27/06/2026</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Bài viết -->
+      <section id="bai-viet">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl font-bold text-brand-900" data-i18n="secBaiViet">Bài viết mới nhất</h2>
+          <a href="#" class="text-brand-600 hover:text-brand-800 flex items-center font-medium"><span data-i18n="xemTatCa">Xem tất cả</span>&nbsp;→</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-brand-700 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="art1Cat">Du lịch</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 line-clamp-2 text-gray-900" data-i18n="art1Title">Cẩm nang du lịch Phan Rang tự túc 3 ngày 2 đêm</h3>
+              <p class="text-gray-600 text-sm line-clamp-2 mb-3" data-i18n="art1Desc">Lịch trình chi tiết khám phá Vịnh Vĩnh Hy, đồi cát Nam Cương, tháp Chăm và thưởng thức đặc sản địa phương.</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100">
+                <span class="pt-3">Ban biên tập PhanRang.vn</span><span class="pt-3">6 phút</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1596363505729-4190a9506133?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-brand-700 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="art2Cat">Ẩm thực</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 line-clamp-2 text-gray-900" data-i18n="art2Title">5 món đặc sản Ninh Thuận nhất định phải thử khi ghé Phan Rang</h3>
+              <p class="text-gray-600 text-sm line-clamp-2 mb-3" data-i18n="art2Desc">Từ nho, táo, tỏi cho đến mực một nắng và rượu vang — điểm qua những đặc sản làm nên tên tuổi vùng đất nắng gió.</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100">
+                <span class="pt-3">Thảo Nguyên</span><span class="pt-3">5 phút</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1745437980540-b234c90a6557?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-brand-700 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="art3Cat">Du lịch</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 line-clamp-2 text-gray-900" data-i18n="art3Title">Kinh nghiệm săn mây, ngắm bình minh tại đồi cát Nam Cương</h3>
+              <p class="text-gray-600 text-sm line-clamp-2 mb-3" data-i18n="art3Desc">Nên đi giờ nào, mang gì theo và những góc chụp ảnh đẹp nhất tại đồi cát nổi tiếng gần trung tâm Phan Rang.</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-xs text-gray-500 border-t border-gray-100">
+                <span class="pt-3">Minh Khang</span><span class="pt-3">4 phút</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Cẩm nang địa danh -->
+      <section id="dia-danh">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl font-bold text-brand-900" data-i18n="secDiaDanh">Cẩm nang Địa danh</h2>
+          <a href="#" class="text-brand-600 hover:text-brand-800 flex items-center font-medium"><span data-i18n="xemTatCa">Xem tất cả</span>&nbsp;→</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <a href="http://localhost:3000/dia-danh/vinh-vinh-hy" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1771533680002-5210c217a16f?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-accent-500 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="featuredBadge">Nổi bật</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="dd1Cat">Biển & Vịnh</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="dd1Title">Vịnh Vĩnh Hy - Một trong những vịnh đẹp nhất Việt Nam</h3>
+              <div class="flex items-center gap-2 mb-2 text-accent-500 text-sm">★★★★★ <span class="text-gray-500">4.9 (2 <span data-i18n="reviewsSuffix">đánh giá</span>)</span></div>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Xã Vĩnh Hải</span><span>4 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="http://localhost:3000/dia-danh/thap-po-klong-garai" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1759770176679-159a90565c50?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-accent-500 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="featuredBadge">Nổi bật</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="dd2Cat">Di tích & Văn hóa Chăm</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="dd2Title">Tháp Po Klong Garai - Di tích Chăm cổ nhất Ninh Thuận</h3>
+              <div class="flex items-center gap-2 mb-2 text-accent-500 text-sm">★★★★★ <span class="text-gray-500">4.7 (1 <span data-i18n="reviewsSuffix">đánh giá</span>)</span></div>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Đô Vinh</span><span>7 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="http://localhost:3000/dia-danh/doi-cat-nam-cuong" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1745437980540-b234c90a6557?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="dd3Cat">Thiên nhiên & Đồi cát</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="dd3Title">Đồi cát Nam Cương - Tiểu sa mạc giữa lòng Ninh Thuận</h3>
+              <div class="flex items-center gap-2 mb-2 text-accent-500 text-sm">★★★★★ <span class="text-gray-500">4.6 (1 <span data-i18n="reviewsSuffix">đánh giá</span>)</span></div>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Xã An Hải</span><span>12 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="http://localhost:3000/dia-danh/hang-rai" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1780670156308-ced25eccd3a8?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="dd4Cat">Biển & Vịnh</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="dd4Title">Hang Rái - Kỳ quan đá rêu xanh bên bờ biển</h3>
+              <div class="flex items-center gap-2 mb-2 text-accent-500 text-sm">★★★★★ <span class="text-gray-500">4.8 (1 <span data-i18n="reviewsSuffix">đánh giá</span>)</span></div>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Xã Vĩnh Hải</span><span>16 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Đặc sản -->
+      <section id="dac-san">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl font-bold text-brand-900" data-i18n="secDacSan">Đặc sản Ninh Thuận</h2>
+          <a href="#" class="text-brand-600 hover:text-brand-800 flex items-center font-medium"><span data-i18n="xemTatCa">Xem tất cả</span>&nbsp;→</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1596363505729-4190a9506133?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-accent-500 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="featuredBadge">Nổi bật</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="ds1Cat">Trái cây đặc sản</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="ds1Title">Nho xanh NH01-48 Ba Mọi - Vườn nho hữu cơ chuẩn VietGAP</h3>
+              <p class="text-brand-600 font-bold text-xl mb-2" data-i18n="ds1Price">45.000đ - 60.000đ/kg</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Xã Phước Thuận</span><span>5 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="ds2Cat">Hải sản khô</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="ds2Title">Mực một nắng Cà Ná - Đóng gói hút chân không</h3>
+              <p class="text-brand-600 font-bold text-xl mb-2" data-i18n="ds2Price">380.000đ - 450.000đ/kg</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Thị trấn Cà Ná</span><span>8 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="ds3Cat">Rượu vang & Đồ uống</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="ds3Title">Rượu vang nho Ninh Thuận - Ba Mọi Winery</h3>
+              <p class="text-brand-600 font-bold text-xl mb-2" data-i18n="ds3Price">120.000đ - 350.000đ/chai</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Xã Phước Thuận</span><span>11 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="ds4Cat">Trái cây đặc sản</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="ds4Title">Táo Ninh Thuận sấy dẻo - Đặc sản vùng nắng gió</h3>
+              <p class="text-brand-600 font-bold text-xl mb-2" data-i18n="ds4Price">90.000đ - 160.000đ/gói</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Xã Nhơn Sơn</span><span>15 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Dịch vụ nổi bật -->
+      <section id="dich-vu">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl font-bold text-brand-900" data-i18n="secDichVu">Dịch vụ nổi bật</h2>
+          <a href="#" class="text-brand-600 hover:text-brand-800 flex items-center font-medium"><span data-i18n="xemTatCa">Xem tất cả</span>&nbsp;→</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-accent-500 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="featuredBadge">Nổi bật</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="dv1Cat">Ăn uống - Nhà hàng</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="dv1Title">Nhà hàng Biển Xanh - Hải sản tươi sống Ninh Chữ</h3>
+              <div class="flex items-center gap-2 mb-2 text-accent-500 text-sm">★★★★★ <span class="text-gray-500">4.7 (3 <span data-i18n="reviewsSuffix">đánh giá</span>)</span></div>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Đông Hải</span><span>3 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-accent-500 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="featuredBadge">Nổi bật</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="dv2Cat">Lưu trú - Khách sạn</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="dv2Title">Khách sạn Ninh Chữ Sea View</h3>
+              <div class="flex items-center gap-2 mb-2 text-accent-500 text-sm">★★★★★ <span class="text-gray-500">4.5 (2 <span data-i18n="reviewsSuffix">đánh giá</span>)</span></div>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Đông Hải</span><span>4 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="dv3Cat">Tour & Trải nghiệm</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="dv3Title">Tour lặn ngắm san hô Vịnh Vĩnh Hy trọn gói</h3>
+              <div class="flex items-center gap-2 mb-2 text-accent-500 text-sm">★★★★★ <span class="text-gray-500">4.8 (2 <span data-i18n="reviewsSuffix">đánh giá</span>)</span></div>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Kinh Dinh</span><span>6 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="dv4Cat">Vận chuyển - Thuê xe</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="dv4Title">Thuê xe máy giá rẻ - Giao xe tận nơi Phan Rang</h3>
+              <div class="flex items-center gap-2 mb-2 text-accent-500 text-sm">★★★★★ <span class="text-gray-500">4.6 (1 <span data-i18n="reviewsSuffix">đánh giá</span>)</span></div>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Mỹ Hương</span><span>10 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Rao vặt mới nhất -->
+      <section id="rao-vat">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl font-bold text-brand-900" data-i18n="secRaoVat">Rao vặt mới nhất</h2>
+          <a href="#" class="text-brand-600 hover:text-brand-800 flex items-center font-medium"><span data-i18n="xemTatCa">Xem tất cả</span>&nbsp;→</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-accent-500 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="featuredBadge">Nổi bật</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="rv1Cat">Bất động sản</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="rv1Title">Bán đất nền thổ cư mặt tiền đường Yên Ninh, view sông Dinh</h3>
+              <p class="text-brand-600 font-bold text-xl mb-2" data-i18n="rv1Price">1.2 Tỷ</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Đài Sơn</span><span>4 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 bg-accent-500 text-white text-xs font-semibold px-2 py-1 rounded-md shadow" data-i18n="featuredBadge">Nổi bật</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="rv2Cat">Xe cộ</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="rv2Title">Cần bán xe máy Honda Vision 2022, xe zin cực đẹp</h3>
+              <p class="text-brand-600 font-bold text-xl mb-2" data-i18n="rv2Price">28 triệu</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Phủ Hà</span><span>5 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="rv3Cat">Việc làm</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="rv3Title">Tuyển nhân viên phục vụ nhà hàng hải sản, lương 6-8 triệu/tháng</h3>
+              <p class="text-brand-600 font-bold text-xl mb-2" data-i18n="rv3Price">6 - 8 triệu/tháng</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Đông Hải</span><span>6 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+            <div class="relative h-48 bg-gray-200 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <span class="text-xs font-semibold text-accent-600 bg-accent-50 px-2 py-1 rounded-md mb-2 inline-block w-fit" data-i18n="rv4Cat">Bất động sản</span>
+              <h3 class="font-bold text-lg mb-1 line-clamp-2 text-gray-900" data-i18n="rv4Title">Cho thuê phòng trọ full nội thất gần Đại học, giá sinh viên</h3>
+              <p class="text-brand-600 font-bold text-xl mb-2" data-i18n="rv4Price">2 triệu/tháng</p>
+              <div class="mt-auto pt-2 flex items-center justify-between text-sm text-gray-500">
+                <span>Phường Văn Hải</span><span>7 ngày trước</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Thống kê truy cập -->
+      <section>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-11 h-11 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold text-brand-900" data-i18n="visitorTitle">Thống kê truy cập</h2>
+            <p class="text-sm text-gray-500" data-i18n="visitorSubtitle">Xem theo nhiều chế độ hiển thị khác nhau</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button type="button" data-visitor-mode="compact" class="visitor-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border bg-white border-gray-200 text-gray-600 hover:border-brand-400" data-i18n="visitorModeCompact">Gọn</button>
+          <button type="button" data-visitor-mode="cards" class="visitor-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border bg-brand-600 border-brand-600 text-white" data-i18n="visitorModeCards">Thẻ chi tiết</button>
+          <button type="button" data-visitor-mode="live" class="visitor-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border bg-white border-gray-200 text-gray-600 hover:border-brand-400" data-i18n="visitorModeLive">Đang online</button>
+          <button type="button" data-visitor-mode="trend" class="visitor-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border bg-white border-gray-200 text-gray-600 hover:border-brand-400" data-i18n="visitorModeTrend">Xu hướng 7 ngày</button>
+        </div>
+
+        <div id="visitor-panel-compact" class="visitor-panel hidden">
+          <div class="flex items-center gap-2.5 text-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span class="text-sm"><strong class="text-base font-bold text-gray-900">128.450</strong> <span data-i18n="visitorViewsUnit">lượt xem</span> &middot; 23 <span data-i18n="visitorOnlineSuffix">đang online</span></span>
+          </div>
+        </div>
+
+        <div id="visitor-panel-cards" class="visitor-panel">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <p class="text-xl font-bold text-gray-900">842</p>
+              <p class="text-xs text-gray-500" data-i18n="visitorToday">Hôm nay</p>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+              <p class="text-xl font-bold text-gray-900">5.360</p>
+              <p class="text-xs text-gray-500" data-i18n="visitorThisWeek">Tuần này</p>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>
+              <p class="text-xl font-bold text-gray-900">21.900</p>
+              <p class="text-xs text-gray-500" data-i18n="visitorThisMonth">Tháng này</p>
+            </div>
+            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+              <p class="text-xl font-bold text-gray-900">128.450</p>
+              <p class="text-xs text-gray-500" data-i18n="visitorTotal">Tổng cộng</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="visitor-panel-live" class="visitor-panel hidden">
+          <div class="flex items-center gap-3 bg-white border border-gray-100 rounded-2xl px-5 py-4 w-fit shadow-sm">
+            <span class="relative flex h-3 w-3 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+            </span>
+            <span class="text-sm text-gray-600"><strong class="text-lg font-bold text-gray-900">23</strong> <span data-i18n="visitorWatchingLive">người đang xem trực tiếp</span></span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-500 ml-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+        </div>
+
+        <div id="visitor-panel-trend" class="visitor-panel hidden">
+          <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+            <div class="flex items-end gap-2 h-28 mb-2">
+              <div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                <span class="text-[11px] text-gray-500">610</span>
+                <div class="w-full rounded-t-md bg-brand-200" style="height:67%"></div>
+                <span class="text-[10px] text-gray-400">T5</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                <span class="text-[11px] text-gray-500">705</span>
+                <div class="w-full rounded-t-md bg-brand-200" style="height:77%"></div>
+                <span class="text-[10px] text-gray-400">T6</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                <span class="text-[11px] text-gray-500">588</span>
+                <div class="w-full rounded-t-md bg-brand-200" style="height:64%"></div>
+                <span class="text-[10px] text-gray-400">T7</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                <span class="text-[11px] text-gray-500">792</span>
+                <div class="w-full rounded-t-md bg-brand-200" style="height:87%"></div>
+                <span class="text-[10px] text-gray-400">CN</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                <span class="text-[11px] text-gray-500">860</span>
+                <div class="w-full rounded-t-md bg-brand-200" style="height:94%"></div>
+                <span class="text-[10px] text-gray-400">T2</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                <span class="text-[11px] text-gray-500">915</span>
+                <div class="w-full rounded-t-md bg-brand-200" style="height:100%"></div>
+                <span class="text-[10px] text-gray-400">T3</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                <span class="text-[11px] text-gray-500">842</span>
+                <div class="w-full rounded-t-md bg-accent-500" style="height:92%"></div>
+                <span class="text-[10px] text-gray-400" data-i18n="visitorTrendToday">Hôm nay</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Đăng tin -->
+      <section id="dang-tin" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 to-accent-600 px-8 py-16 text-center">
+        <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+          <div class="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-bold text-white mb-3" data-i18n="ctaTitle">Bạn có tin muốn đăng tại Phan Rang?</h2>
+          <p class="text-brand-50 mb-8" data-i18n="ctaSubtitle">Đăng tin rao vặt, giới thiệu dịch vụ hoặc đặc sản của bạn — hoàn toàn miễn phí, duyệt nhanh trong 24h.</p>
+          <a href="#" class="bg-white text-brand-700 hover:bg-brand-50 px-6 py-3 rounded-lg font-semibold transition-colors shadow-md" data-i18n="ctaButton">Đăng tin miễn phí ngay</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-950 text-brand-100 py-12 mt-24">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <span class="text-2xl font-bold text-white block mb-4">Phan Rang Quê Hương Tôi</span>
+        <p class="text-brand-300 text-sm" data-i18n="footerTagline">
+          Cổng thông tin, dịch vụ và rao vặt uy tín nhất dành cho cộng đồng địa phương và du khách tại Phan Rang, Ninh Thuận.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4" data-i18n="footerExploreTitle">Khám phá</h4>
+        <ul class="space-y-2 text-sm text-brand-300">
+          <li><a href="#tin-tuc" class="hover:text-white transition-colors" data-i18n="navTinTuc">Tin tức</a></li>
+          <li><a href="#bai-viet" class="hover:text-white transition-colors" data-i18n="footerBaiViet">Bài viết</a></li>
+          <li><a href="#dia-danh" class="hover:text-white transition-colors" data-i18n="footerDiaDanh">Cẩm nang Du lịch</a></li>
+          <li><a href="#dac-san" class="hover:text-white transition-colors" data-i18n="footerDacSan">Đặc sản địa phương</a></li>
+          <li><a href="#dich-vu" class="hover:text-white transition-colors" data-i18n="footerDichVu">Danh bạ Dịch vụ</a></li>
+          <li><a href="#rao-vat" class="hover:text-white transition-colors" data-i18n="footerRaoVat">Rao vặt mới nhất</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4" data-i18n="footerSupportTitle">Hỗ trợ</h4>
+        <ul class="space-y-2 text-sm text-brand-300">
+          <li><a href="#" class="hover:text-white transition-colors" data-i18n="footerHuongDan">Hướng dẫn đăng tin</a></li>
+          <li><a href="#" class="hover:text-white transition-colors" data-i18n="footerQuyDinh">Quy định sử dụng</a></li>
+          <li><a href="#" class="hover:text-white transition-colors" data-i18n="footerBaoMat">Chính sách bảo mật</a></li>
+          <li><a href="#" class="hover:text-white transition-colors" data-i18n="footerLienHe">Liên hệ quảng cáo</a></li>
+          <li><a href="preview-tra-cuu-hanh-chinh.html" class="hover:text-white transition-colors" data-i18n="footerTraCuuHanhChinh">Tra cứu hành chính</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4" data-i18n="footerContactTitle">Liên hệ</h4>
+        <ul class="space-y-4 text-sm text-brand-300">
+          <li data-i18n="footerAddress">Thành phố Phan Rang - Tháp Chàm, Tỉnh Ninh Thuận</li>
+          <li>0123 456 789</li>
+          <li>contact@phanrang.vn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-brand-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-brand-400">
+      <p><span data-i18n="footerCopyright">&copy; 2026 PhanRang.vn - Nền tảng kết nối địa phương.</span></p>
+      <p class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span><strong class="text-brand-100">128.450</strong> <span data-i18n="footerVisits">lượt truy cập</span> &middot; <strong class="text-brand-100">23</strong> <span data-i18n="footerOnline">đang online</span></span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Chuyển đổi chế độ hiển thị thống kê truy cập ----
+    document.querySelectorAll('.visitor-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-visitor-mode');
+
+        document.querySelectorAll('.visitor-tab').forEach(function (b) {
+          b.classList.remove('bg-brand-600', 'border-brand-600', 'text-white');
+          b.classList.add('bg-white', 'border-gray-200', 'text-gray-600');
+        });
+        btn.classList.remove('bg-white', 'border-gray-200', 'text-gray-600');
+        btn.classList.add('bg-brand-600', 'border-brand-600', 'text-white');
+
+        document.querySelectorAll('.visitor-panel').forEach(function (panel) {
+          panel.classList.add('hidden');
+        });
+        document.getElementById('visitor-panel-' + mode).classList.remove('hidden');
+      });
+    });
+
+    // ---- Chuyển đổi ngôn ngữ VI/EN (mô phỏng nút bấm trên Header của bản thật) ----
+    // Bản xem trước tĩnh này chỉ dịch phần khung giao diện (menu, hero, tiêu đề
+    // mục, thanh thống kê, CTA, footer) để minh hoạ đúng cơ chế của trang thật —
+    // nội dung từng tin/bài viết mẫu bên dưới vẫn giữ tiếng Việt.
+    var translations = {
+      previewBadge: { en: "Static preview — not a real running Next.js build" },
+      navTinTuc: { en: "News" },
+      navBaiViet: { en: "Articles" },
+      navDiaDanh: { en: "Travel Guide" },
+      navDacSan: { en: "Specialties" },
+      navDichVu: { en: "Services" },
+      navRaoVat: { en: "Classifieds" },
+      navDangTin: { en: "Post for free" },
+      heroKham: { en: "Discover" },
+      heroPhanRang: { en: "Phan Rang" },
+      heroSubtitle: { en: "The most trusted local information, services and classifieds portal for the local community and visitors." },
+      searchButton: { en: "Search" },
+      qcDiaDanhTitle: { en: "Travel Guide" },
+      qcDiaDanhDesc: { en: "Discover tourist attractions, culture, and cuisine." },
+      qcDacSanTitle: { en: "Specialties" },
+      qcDacSanDesc: { en: "Authentic Ninh Thuan grapes, apples, dried seafood, and wine." },
+      qcDichVuTitle: { en: "Services" },
+      qcDichVuDesc: { en: "Verified restaurants, hotels, and tours." },
+      qcRaoVatTitle: { en: "Classifieds & Trading" },
+      qcRaoVatDesc: { en: "Buy and sell used goods, real estate, and jobs locally." },
+      secTinTuc: { en: "Latest News" },
+      secBaiViet: { en: "Latest Articles" },
+      secDiaDanh: { en: "Travel Guide" },
+      secDacSan: { en: "Ninh Thuan Specialties" },
+      secDichVu: { en: "Featured Services" },
+      secRaoVat: { en: "Latest Classifieds" },
+      xemTatCa: { en: "View all" },
+      visitorTitle: { en: "Site Traffic" },
+      visitorSubtitle: { en: "View in several different display modes" },
+      visitorModeCompact: { en: "Compact" },
+      visitorModeCards: { en: "Detail cards" },
+      visitorModeLive: { en: "Online now" },
+      visitorModeTrend: { en: "7-day trend" },
+      visitorViewsUnit: { en: "views" },
+      visitorOnlineSuffix: { en: "online now" },
+      visitorToday: { en: "Today" },
+      visitorThisWeek: { en: "This week" },
+      visitorThisMonth: { en: "This month" },
+      visitorTotal: { en: "Total" },
+      visitorWatchingLive: { en: "people watching live" },
+      visitorTrendToday: { en: "Today" },
+      ctaTitle: { en: "Have a listing for Phan Rang?" },
+      ctaSubtitle: { en: "Post classifieds, showcase your service or specialty — completely free, approved within 24 hours." },
+      ctaButton: { en: "Post for free now" },
+      footerTagline: { en: "The most trusted local information, services and classifieds portal for the local community and visitors in Phan Rang, Ninh Thuan." },
+      footerExploreTitle: { en: "Explore" },
+      footerBaiViet: { en: "Articles" },
+      footerDiaDanh: { en: "Travel Guide" },
+      footerDacSan: { en: "Local Specialties" },
+      footerDichVu: { en: "Service Directory" },
+      footerRaoVat: { en: "Latest Classifieds" },
+      footerSupportTitle: { en: "Support" },
+      footerHuongDan: { en: "Posting Guide" },
+      footerQuyDinh: { en: "Terms of Use" },
+      footerBaoMat: { en: "Privacy Policy" },
+      footerLienHe: { en: "Advertise with Us" },
+      footerTraCuuHanhChinh: { en: "Administrative Lookup" },
+      footerContactTitle: { en: "Contact" },
+      footerAddress: { en: "Phan Rang - Thap Cham City, Ninh Thuan Province" },
+      footerCopyright: { en: "&copy; 2026 PhanRang.vn - Local connection platform." },
+      footerVisits: { en: "visits" },
+      footerOnline: { en: "online now" },
+
+      // -- Nội dung mẫu trong các thẻ tin/bài viết/sản phẩm (dùng lại đúng bản
+      // dịch tiếng Anh đã viết cho ứng dụng Next.js thật, xem src/lib/i18n/content/) --
+      featuredBadge: { en: "Featured" },
+      reviewsSuffix: { en: "reviews" },
+      newsUrgent: { en: "Breaking" },
+
+      news1Cat: { en: "Urban" },
+      news1Title: { en: "Ninh Thuan breaks ground on upgrade of the Binh Tien - Vinh Hy coastal road" },
+      news1Desc: { en: "The project will widen the roadway and reinforce embankments to improve traffic safety and boost tourism along the province's northern coast." },
+      news2Cat: { en: "Events" },
+      news2Title: { en: "The 2026 Ninh Thuan Grape and Wine Festival to be held in early August" },
+      news2Desc: { en: "The annual event will bring together dozens of specialty stalls and is expected to draw large crowds of visitors from within and outside the province." },
+      news3Cat: { en: "Announcement" },
+      news3Title: { en: "Notice of rolling power outages in several wards of Phan Rang - Thap Cham City" },
+      news3Desc: { en: "Ninh Thuan Power Company announces a temporary power suspension for grid maintenance in Dai Son, Phu Ha, and My Huong wards this week." },
+      news4Cat: { en: "Economy" },
+      news4Title: { en: "Ninh Thuan sees a sharp rise in summer 2026 tourist arrivals" },
+      news4Desc: { en: "Destinations such as Vinh Hy, Hang Rai, and the Nam Cuong sand dunes recorded visitor numbers up more than 30% compared to the same period last year." },
+
+      art1Cat: { en: "Travel" },
+      art1Title: { en: "A self-guided 3-day, 2-night Phan Rang travel guide" },
+      art1Desc: { en: "A detailed itinerary covering Vinh Hy Bay, Nam Cuong sand dunes, the Cham towers, and local specialties." },
+      art2Cat: { en: "Cuisine" },
+      art2Title: { en: "5 Ninh Thuan specialties you must try in Phan Rang" },
+      art2Desc: { en: "From grapes and apples to garlic, sun-dried squid, and wine — a look at the specialties that made this sun-drenched region famous." },
+      art3Cat: { en: "Travel" },
+      art3Title: { en: "Tips for chasing clouds and sunrise at Nam Cuong sand dunes" },
+      art3Desc: { en: "What time to go, what to bring, and the best spots to photograph at this famous dune field near central Phan Rang." },
+
+      dd1Cat: { en: "Beaches & Bays" },
+      dd1Title: { en: "Vinh Hy Bay - One of the most beautiful bays in Vietnam" },
+      dd2Cat: { en: "Cham Heritage & Culture" },
+      dd2Title: { en: "Po Klong Garai Towers - Ninh Thuan's oldest Cham relic" },
+      dd3Cat: { en: "Nature & Sand Dunes" },
+      dd3Title: { en: "Nam Cuong sand dunes - A miniature desert in the heart of Ninh Thuan" },
+      dd4Cat: { en: "Beaches & Bays" },
+      dd4Title: { en: "Hang Rai - A wonder of green moss-covered rocks by the sea" },
+
+      ds1Cat: { en: "Local Fruit Specialties" },
+      ds1Title: { en: "Ba Moi NH01-48 green grapes - VietGAP-certified organic vineyard" },
+      ds1Price: { en: "45,000 - 60,000₫/kg" },
+      ds2Cat: { en: "Dried Seafood" },
+      ds2Title: { en: "Ca Na sun-dried squid - Vacuum-sealed packaging" },
+      ds2Price: { en: "380,000 - 450,000₫/kg" },
+      ds3Cat: { en: "Wine & Beverages" },
+      ds3Title: { en: "Ninh Thuan grape wine - Ba Moi Winery" },
+      ds3Price: { en: "120,000 - 350,000₫/bottle" },
+      ds4Cat: { en: "Local Fruit Specialties" },
+      ds4Title: { en: "Ninh Thuan dried apple chips - Specialty of a sun-drenched land" },
+      ds4Price: { en: "90,000 - 160,000₫/pack" },
+
+      dv1Cat: { en: "Food & Restaurants" },
+      dv1Title: { en: "Bien Xanh Restaurant - Fresh live seafood in Ninh Chu" },
+      dv2Cat: { en: "Hotels & Lodging" },
+      dv2Title: { en: "Ninh Chu Sea View Hotel" },
+      dv3Cat: { en: "Tours & Experiences" },
+      dv3Title: { en: "All-inclusive coral snorkeling tour at Vinh Hy Bay" },
+      dv4Cat: { en: "Transport & Vehicle Rental" },
+      dv4Title: { en: "Cheap motorbike rental - Delivered anywhere in Phan Rang" },
+
+      rv1Cat: { en: "Real Estate" },
+      rv1Title: { en: "Residential land for sale, frontage on Yen Ninh street, river view" },
+      rv1Price: { en: "1.2 billion VND" },
+      rv2Cat: { en: "Vehicles" },
+      rv2Title: { en: "Honda Vision 2022 motorbike for sale, like-new condition" },
+      rv2Price: { en: "28 million VND" },
+      rv3Cat: { en: "Jobs" },
+      rv3Title: { en: "Hiring restaurant waitstaff, salary 6-8 million VND/month" },
+      rv3Price: { en: "6 - 8 million VND/month" },
+      rv4Cat: { en: "Real Estate" },
+      rv4Title: { en: "Fully furnished room for rent near the university, student-friendly price" },
+      rv4Price: { en: "2 million VND/month" }
+    };
+    var searchPlaceholders = {
+      vi: "Tìm kiếm dịch vụ, rao vặt, địa danh...",
+      en: "Search services, classifieds, destinations..."
+    };
+    var originalText = {};
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      originalText[el.getAttribute('data-i18n')] = el.innerHTML;
+    });
+
+    function setLang(lang) {
+      document.documentElement.setAttribute('lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        var entry = translations[key];
+        el.innerHTML = (lang === 'en' && entry && entry.en) ? entry.en : originalText[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+        el.setAttribute('placeholder', searchPlaceholders[lang] || searchPlaceholders.vi);
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        var isActive = btn.getAttribute('data-lang-btn') === lang;
+        btn.classList.toggle('bg-brand-600', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('bg-transparent', !isActive);
+        btn.classList.toggle('text-gray-500', !isActive);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setLang(btn.getAttribute('data-lang-btn'));
+      });
+    });
+  </script>
+</body>
+</html>
