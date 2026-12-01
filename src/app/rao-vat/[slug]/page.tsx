@@ -136,12 +136,14 @@ export default async function RaoVatDetailPage({
                 <p className="text-3xl font-bold text-brand-600 dark:text-brand-400 mb-4">{price ?? post.priceLabel}</p>
               )}
 
-              <a
-                href={`tel:${post.phone?.replace(/\s/g, "")}`}
-                className="flex items-center justify-center gap-2 w-full bg-accent-500 hover:bg-accent-600 text-white px-4 py-3 rounded-lg font-medium transition-colors shadow-sm mb-3"
-              >
-                <Phone className="w-4 h-4" /> {post.phone}
-              </a>
+              {post.phone && (
+                <a
+                  href={`tel:${post.phone.replace(/\s/g, "")}`}
+                  className="flex items-center justify-center gap-2 w-full bg-accent-500 hover:bg-accent-600 text-white px-4 py-3 rounded-lg font-medium transition-colors shadow-sm mb-3"
+                >
+                  <Phone className="w-4 h-4" /> {post.phone}
+                </a>
+              )}
 
               <p className="text-xs text-gray-400 flex items-start gap-1.5 mt-4">
                 <ShieldCheck className="w-4 h-4 shrink-0 text-brand-500" />

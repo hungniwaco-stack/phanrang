@@ -10,20 +10,20 @@ trúc site khi trả lời câu hỏi của người dùng có trích dẫn ngu�
 
 ## Chuyên mục chính
 
-- [Rao vặt](https://phanrang.vn/rao-vat): Tin đăng mua bán, cho thuê, tuyển dụng... tại khu vực Phan Rang.
-- [Dịch vụ](https://phanrang.vn/dich-vu): Danh bạ dịch vụ địa phương (nhà hàng, khách sạn, tour, sửa chữa...) kèm địa chỉ, số điện thoại, đánh giá.
-- [Đặc sản](https://phanrang.vn/dac-san): Giới thiệu đặc sản Ninh Thuận (nho, táo, mắm, thuốc lá...) kèm giá tham khảo.
-- [Cẩm nang địa danh](https://phanrang.vn/dia-danh): Hướng dẫn tham quan các địa danh, điểm du lịch tại Phan Rang - Ninh Thuận.
-- [Tin tức](https://phanrang.vn/tin-tuc): Tin tức thời sự địa phương.
-- [Bài viết](https://phanrang.vn/bai-viet): Bài viết chuyên sâu, chia sẻ kinh nghiệm về đời sống, du lịch, văn hoá địa phương.
-- [Tra cứu hành chính](https://phanrang.vn/tra-cuu-hanh-chinh): Tra cứu đầy đủ danh sách 34 tỉnh, thành phố Việt Nam sau sáp nhập 2025 và toàn bộ phường, xã trực thuộc (mã hành chính, tên gọi, số liệu trước/sau sáp nhập).
+- [Rao vặt](https://phanrang.vercel.app/rao-vat): Tin đăng mua bán, cho thuê, tuyển dụng... tại khu vực Phan Rang.
+- [Dịch vụ](https://phanrang.vercel.app/dich-vu): Danh bạ dịch vụ địa phương (nhà hàng, khách sạn, tour, sửa chữa...) kèm địa chỉ, số điện thoại, đánh giá.
+- [Đặc sản](https://phanrang.vercel.app/dac-san): Giới thiệu đặc sản Ninh Thuận (nho, táo, mắm, thuốc lá...) kèm giá tham khảo.
+- [Cẩm nang địa danh](https://phanrang.vercel.app/dia-danh): Hướng dẫn tham quan các địa danh, điểm du lịch tại Phan Rang - Ninh Thuận.
+- [Tin tức](https://phanrang.vercel.app/tin-tuc): Tin tức thời sự địa phương.
+- [Bài viết](https://phanrang.vercel.app/bai-viet): Bài viết chuyên sâu, chia sẻ kinh nghiệm về đời sống, du lịch, văn hoá địa phương.
+- [Tra cứu hành chính](https://phanrang.vercel.app/tra-cuu-hanh-chinh): Tra cứu đầy đủ danh sách 34 tỉnh, thành phố Việt Nam sau sáp nhập 2025 và toàn bộ phường, xã trực thuộc (mã hành chính, tên gọi, số liệu trước/sau sáp nhập).
 
 ## Trang hỗ trợ
 
-- [Đăng tin](https://phanrang.vn/dang-tin): Hướng dẫn đăng tin rao vặt.
-- [Hướng dẫn](https://phanrang.vn/huong-dan): Hướng dẫn sử dụng website.
-- [Quy định](https://phanrang.vn/quy-dinh): Quy định, điều khoản sử dụng.
-- [Liên hệ](https://phanrang.vn/lien-he): Thông tin liên hệ, hỗ trợ.
+- [Đăng tin](https://phanrang.vercel.app/dang-tin): Hướng dẫn đăng tin rao vặt.
+- [Hướng dẫn](https://phanrang.vercel.app/huong-dan): Hướng dẫn sử dụng website.
+- [Quy định](https://phanrang.vercel.app/quy-dinh): Quy định, điều khoản sử dụng.
+- [Liên hệ](https://phanrang.vercel.app/lien-he): Thông tin liên hệ, hỗ trợ.
 
 ## Ghi chú cho AI crawler
 
@@ -31,4 +31,4 @@ trúc site khi trả lời câu hỏi của người dùng có trích dẫn ngu�
   cần thực thi JavaScript để đọc nội dung chính.
 - Dữ liệu có cấu trúc (schema.org JSON-LD) đi kèm hầu hết trang: Product, LocalBusiness,
   Article, NewsArticle, TouristAttraction, Dataset, BreadcrumbList.
-- Sitemap đầy đủ tại: https://phanrang.vn/sitemap.xml
+- Sitemap đầy đủ tại: https://phanrang.vercel.app/sitemap.xml

@@ -6,7 +6,7 @@ import { ArrowLeft, Calendar, Flame, Newspaper } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import JsonLd from "@/components/JsonLd";
 import NewsCard from "@/components/NewsCard";
-import { newsItems, getNewsBySlug } from "@/lib/mock-data";
+import { getNewsBySlug } from "@/lib/mock-data";
 import { formatDate } from "@/lib/format";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { breadcrumbListJsonLd } from "@/lib/seo";
@@ -14,9 +14,8 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getLocalizedNewsBySlug, getLocalizedRelatedNews } from "@/lib/i18n/localize";
 
-export async function generateStaticParams() {
-  return newsItems.map((n) => ({ slug: n.slug }));
-}
+// Không dùng generateStaticParams: trang đọc cookie ngôn ngữ nên luôn render động.
+// Khi danh sách rỗng, hàm đó khiến Next build tĩnh rồi lỗi 500 lúc chạy.
 
 export async function generateMetadata({
   params,

@@ -159,14 +159,12 @@ export const dictionary = {
       postAnother: "Đăng tin khác",
     },
     contactForm: {
-      nameLabel: "Họ tên *",
-      emailLabel: "Email hoặc số điện thoại *",
-      messageLabel: "Nội dung *",
-      messagePlaceholder: "Bạn muốn hợp tác quảng cáo, góp ý hay cần hỗ trợ gì?",
-      submit: "Gửi liên hệ",
-      successTitle: "Đã gửi lời nhắn thành công!",
-      successBody: "Đội ngũ PhanRang.vn sẽ phản hồi bạn sớm nhất có thể.",
-      sendAnother: "Gửi lời nhắn khác",
+      unavailableTitle: "Kênh liên hệ chưa hoạt động",
+      unavailableBody: "Website đang thử nghiệm nên chưa nhận được tin nhắn. Vui lòng quay lại sau.",
+    },
+    demo: {
+      banner: "Bản thử nghiệm: tin đăng, dịch vụ, địa điểm, bài viết trên trang là dữ liệu mẫu. Giá, địa chỉ và thông tin chưa được kiểm chứng.",
+      noNews: "Chưa có tin tức.",
     },
     listPages: {
       raoVat: {
@@ -364,7 +362,7 @@ export const dictionary = {
         breadcrumb: "Liên Hệ Quảng Cáo",
         heroTitle: "Liên Hệ Quảng Cáo",
         heroSubtitle:
-          "Bạn muốn hợp tác quảng cáo thương hiệu, cần hỗ trợ về tin đăng hoặc có góp ý cho PhanRang.vn? Hãy gửi lời nhắn cho chúng tôi.",
+          "Hợp tác quảng cáo, hỗ trợ tin đăng và góp ý.",
         addressLabel: "Địa chỉ",
         addressValue: "Thành phố Phan Rang - Tháp Chàm, Tỉnh Ninh Thuận",
         phoneLabel: "Điện thoại",
@@ -578,14 +576,12 @@ export const dictionary = {
       postAnother: "Post another listing",
     },
     contactForm: {
-      nameLabel: "Full name *",
-      emailLabel: "Email or phone number *",
-      messageLabel: "Message *",
-      messagePlaceholder: "Interested in advertising, have feedback, or need support?",
-      submit: "Send message",
-      successTitle: "Your message has been sent!",
-      successBody: "The PhanRang.vn team will get back to you as soon as possible.",
-      sendAnother: "Send another message",
+      unavailableTitle: "Contact channel not available yet",
+      unavailableBody: "This site is in testing and cannot receive messages yet. Please check back later.",
+    },
+    demo: {
+      banner: "Preview version: listings, services, places and articles are sample data. Prices, addresses and details are unverified.",
+      noNews: "No news yet.",
     },
     listPages: {
       raoVat: {
@@ -783,7 +779,7 @@ export const dictionary = {
         breadcrumb: "Advertise with Us",
         heroTitle: "Advertise with Us",
         heroSubtitle:
-          "Want to advertise your brand, need help with a listing, or have feedback for PhanRang.vn? Send us a message.",
+          "Advertising, listing support and feedback.",
         addressLabel: "Address",
         addressValue: "Phan Rang - Thap Cham City, Ninh Thuan Province",
         phoneLabel: "Phone",

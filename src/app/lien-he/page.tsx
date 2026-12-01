@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
@@ -30,14 +30,6 @@ export default async function LienHePage() {
             addressLocality: d.staticPages.lienHe.addressValue,
             addressCountry: "VN",
           },
-          telephone: "0123 456 789",
-          email: "contact@phanrang.vn",
-          contactPoint: {
-            "@type": "ContactPoint",
-            telephone: "0123 456 789",
-            email: "contact@phanrang.vn",
-            contactType: "customer service",
-          },
         }}
       />
       <JsonLd
@@ -64,31 +56,6 @@ export default async function LienHePage() {
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   {d.staticPages.lienHe.addressValue}
                 </p>
-              </div>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl p-5 flex items-start gap-3">
-              <Phone className="w-5 h-5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" />
-              <div>
-                <p className="font-semibold text-gray-900 dark:text-white text-sm">{d.staticPages.lienHe.phoneLabel}</p>
-                <a href="tel:0123456789" className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600">
-                  0123 456 789
-                </a>
-              </div>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl p-5 flex items-start gap-3">
-              <Mail className="w-5 h-5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" />
-              <div>
-                <p className="font-semibold text-gray-900 dark:text-white text-sm">{d.staticPages.lienHe.emailLabel}</p>
-                <a href="mailto:contact@phanrang.vn" className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600">
-                  contact@phanrang.vn
-                </a>
-              </div>
-            </div>
-            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl p-5 flex items-start gap-3">
-              <Clock className="w-5 h-5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" />
-              <div>
-                <p className="font-semibold text-gray-900 dark:text-white text-sm">{d.staticPages.lienHe.hoursLabel}</p>
-                <p className="text-sm text-gray-500 dark:text-gray-400">{d.staticPages.lienHe.hoursValue}</p>
               </div>
             </div>
           </div>

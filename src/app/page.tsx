@@ -6,7 +6,7 @@ import NewsCard from "@/components/NewsCard";
 import VisitorStats from "@/components/VisitorStats";
 import JsonLd from "@/components/JsonLd";
 import { getVisitorStats } from "@/lib/mock-data";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, DEMO_CONTENT } from "@/lib/site";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getLocalizedFeaturedPosts, getLocalizedLatestArticles, getLocalizedLatestNews } from "@/lib/i18n/localize";
@@ -118,19 +118,21 @@ export default async function Home() {
         </section>
 
         {/* Tin tức mới nhất */}
-        <section>
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold text-brand-900 dark:text-white">{d.home.sections.tinTuc}</h2>
-            <Link href="/tin-tuc" className="text-brand-600 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300 flex items-center font-medium">
-              {d.home.sections.xemTatCa} <ArrowRight className="ml-2 w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {news.map((item) => (
-              <NewsCard key={item.id} news={item} locale={locale} />
-            ))}
-          </div>
-        </section>
+        {news.length > 0 && (
+          <section>
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-3xl font-bold text-brand-900 dark:text-white">{d.home.sections.tinTuc}</h2>
+              <Link href="/tin-tuc" className="text-brand-600 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300 flex items-center font-medium">
+                {d.home.sections.xemTatCa} <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {news.map((item) => (
+                <NewsCard key={item.id} news={item} locale={locale} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Bài viết mới nhất */}
         <section>
@@ -208,6 +210,7 @@ export default async function Home() {
         </section>
 
         {/* Thống kê truy cập */}
+        {!DEMO_CONTENT && (
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-11 h-11 rounded-full bg-brand-100 dark:bg-brand-900/50 flex items-center justify-center text-brand-600 dark:text-brand-400 shrink-0">
@@ -220,6 +223,7 @@ export default async function Home() {
           </div>
           <VisitorStats stats={visitorStats} defaultMode="cards" locale={locale} />
         </section>
+        )}
 
         {/* CTA Đăng tin */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 to-accent-600 px-8 py-16 text-center">

@@ -3,7 +3,8 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { DEMO_CONTENT, SITE_NAME, SITE_URL } from "@/lib/site";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 
 // Outfit không có bộ ký tự "vietnamese" nên không hiển thị đúng dấu tiếng Việt.
@@ -42,6 +43,11 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         <Header />
+        {DEMO_CONTENT && (
+          <p role="note" className="bg-accent-100 text-gray-900 text-sm text-center px-4 py-2">
+            {getDictionary(locale).demo.banner}
+          </p>
+        )}
         {children}
         <Footer />
       </body>

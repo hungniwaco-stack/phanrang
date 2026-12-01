@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Globe, MapPin, Mail, Phone, Eye } from "lucide-react";
+import { Globe, MapPin, Eye } from "lucide-react";
+import { DEMO_CONTENT } from "@/lib/site";
 import { getVisitorStats } from "@/lib/mock-data";
 import { formatNumber } from "@/lib/format";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -61,14 +62,6 @@ export default async function Footer() {
               <MapPin className="w-5 h-5 text-accent-500 shrink-0" />
               <span>{d.footer.address}</span>
             </li>
-            <li className="flex items-center gap-3">
-              <Phone className="w-5 h-5 text-accent-500 shrink-0" />
-              <span>0123 456 789</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <Mail className="w-5 h-5 text-accent-500 shrink-0" />
-              <span>contact@phanrang.vn</span>
-            </li>
           </ul>
         </div>
 
@@ -76,6 +69,7 @@ export default async function Footer() {
 
       <div className="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-brand-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-brand-400">
         <p>{d.footer.copyright}</p>
+        {!DEMO_CONTENT && (
         <p className="flex items-center gap-2">
           <Eye className="w-4 h-4 text-accent-500 shrink-0" />
           <span>
@@ -83,6 +77,7 @@ export default async function Footer() {
             <strong className="text-brand-100">{visitorStats.onlineNow}</strong> {d.footer.online}
           </span>
         </p>
+        )}
       </div>
     </footer>
   );

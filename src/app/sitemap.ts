@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { articles, newsItems, posts } from "@/lib/mock-data";
 import { getAllProvinces } from "@/lib/administrative/data";
-import { SITE_URL } from "@/lib/site";
+import { DEMO_CONTENT, SITE_URL } from "@/lib/site";
 import type { ContentType } from "@/lib/types";
 
 const basePathByType: Record<ContentType, string> = {
@@ -66,5 +66,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticEntries, ...postEntries, ...articleEntries, ...newsEntries, ...adminLookupEntries];
+  const all = [...staticEntries, ...postEntries, ...articleEntries, ...newsEntries, ...adminLookupEntries];
+  if (!DEMO_CONTENT) return all;
+  // Khớp với danh sách noindex trong next.config.ts.
+  const hidden = /^\/(tin-tuc|bai-viet|dia-danh|dac-san|dich-vu|rao-vat|tim-kiem|dang-tin)(\/|$)/;
+  return all.filter(({ url }) => {
+    const path = url.slice(SITE_URL.length);
+    return path !== "" && !hidden.test(path);
+  });
 }

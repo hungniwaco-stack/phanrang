@@ -1,5 +1,6 @@
 import type { Article, Category, ContentType, NewsItem, Post, Region, RegionOption, Review, VisitorStats } from "./types";
 import { DEFAULT_REGION, REGIONS } from "./types";
+import { DEMO_CONTENT } from "./site";
 
 // ---------------------------------------------------------------------------
 // DỮ LIỆU MẪU (MOCK DATA)
@@ -77,7 +78,7 @@ export function filterByRegion<T extends { region?: Region }>(items: T[], region
 // BÀI ĐĂNG (posts) — dùng chung cho rao_vat / dich_vu / dac_san
 // ---------------------------------------------------------------------------
 
-export const posts: Post[] = [
+const samplePosts: Post[] = [
   // ================= RAO VẶT =================
   {
     id: "p-rv-1",
@@ -807,6 +808,10 @@ export const posts: Post[] = [
   },
 ];
 
+export const posts: Post[] = DEMO_CONTENT
+  ? samplePosts.map((p) => ({ ...p, phone: undefined, rating: undefined, reviewCount: undefined }))
+  : samplePosts;
+
 export function getPostsByType(type: ContentType): Post[] {
   return posts
     .filter((p) => p.type === type && p.status === "approved")
@@ -838,7 +843,7 @@ export function getRelatedPosts(post: Post, limit = 3): Post[] {
 // ĐÁNH GIÁ (reviews)
 // ---------------------------------------------------------------------------
 
-export const reviews: Review[] = [
+const sampleReviews: Review[] = [
   { id: "rv-1", postId: "p-dv-1", authorName: "Minh Thư", rating: 5, content: "Hải sản tươi ngon, view biển cực đẹp lúc hoàng hôn. Nhân viên phục vụ nhiệt tình!", createdAt: "2026-06-20" },
   { id: "rv-2", postId: "p-dv-1", authorName: "Anh Tuấn", rating: 4, content: "Đồ ăn ngon, giá hơi nhỉnh so với mặt bằng chung nhưng xứng đáng.", createdAt: "2026-06-15" },
   { id: "rv-3", postId: "p-dv-1", authorName: "Thanh Hằng", rating: 5, content: "Cua huỳnh đế ở đây ngon nhất mình từng ăn ở Ninh Thuận.", createdAt: "2026-06-10" },
@@ -867,6 +872,8 @@ export const reviews: Review[] = [
   { id: "rv-26", postId: "p-dd-8", authorName: "Khánh Vy", rating: 5, content: "Bãi biển vắng người, nước trong xanh, rất yên bình.", createdAt: "2026-05-24" },
 ];
 
+export const reviews: Review[] = DEMO_CONTENT ? [] : sampleReviews;
+
 export function getReviewsForPost(postId: string): Review[] {
   return reviews
     .filter((r) => r.postId === postId)
@@ -883,7 +890,7 @@ export function getAverageRating(postId: string): number | null {
 // BÀI VIẾT (articles / blog)
 // ---------------------------------------------------------------------------
 
-export const articles: Article[] = [
+const sampleArticles: Article[] = [
   {
     id: "art-1",
     title: "Cẩm nang du lịch Phan Rang tự túc 3 ngày 2 đêm",
@@ -991,6 +998,10 @@ export const articles: Article[] = [
   },
 ];
 
+export const articles: Article[] = DEMO_CONTENT
+  ? sampleArticles.map((a) => ({ ...a, author: "Nội dung mẫu" }))
+  : sampleArticles;
+
 export function getArticles(): Article[] {
   return [...articles].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
@@ -1014,7 +1025,7 @@ export function getRelatedArticles(article: Article, limit = 3): Article[] {
 // "Bài viết" (nội dung cẩm nang/đánh giá mang tính lâu dài, ít thay đổi).
 // ---------------------------------------------------------------------------
 
-export const newsItems: NewsItem[] = [
+const sampleNews: NewsItem[] = [
   {
     id: "news-1",
     title: "Ninh Thuận khởi công nâng cấp tuyến đường ven biển Bình Tiên - Vĩnh Hy",
@@ -1114,6 +1125,8 @@ export const newsItems: NewsItem[] = [
     createdAt: "2026-06-24",
   },
 ];
+
+export const newsItems: NewsItem[] = DEMO_CONTENT ? [] : sampleNews;
 
 export function getNews(): NewsItem[] {
   return [...newsItems].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));

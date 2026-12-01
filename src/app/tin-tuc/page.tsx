@@ -72,6 +72,8 @@ export default async function TinTucPage({
           ))}
         </div>
 
+        {items.length === 0 && <p className="text-gray-500 dark:text-gray-400">{d.demo.noNews}</p>}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((news) => (
             <NewsCard key={news.id} news={news} locale={locale} />
