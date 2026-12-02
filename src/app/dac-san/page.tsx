@@ -10,7 +10,7 @@ import { getLocalizedCategoriesByType, getLocalizedCategoryBySlug, getLocalizedP
 
 export const metadata: Metadata = {
   title: "Đặc Sản Ninh Thuận | Nho, táo, mực một nắng, rượu vang",
-  description: "Đặc sản Ninh Thuận chính gốc: nho, táo, tỏi, mực một nắng, rượu vang, ẩm thực truyền thống.",
+  description: "Giới thiệu đặc sản Ninh Thuận cho du khách: nho, táo, tỏi, mực một nắng, rượu vang và ẩm thực truyền thống.",
 };
 
 export default async function DacSanPage({

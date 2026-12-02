@@ -12,7 +12,7 @@ trúc site khi trả lời câu hỏi của người dùng có trích dẫn ngu�
 
 - [Rao vặt](https://www.hungniwaco.com/rao-vat): Tin đăng mua bán, cho thuê, tuyển dụng... tại khu vực Phan Rang.
 - [Dịch vụ](https://www.hungniwaco.com/dich-vu): Danh bạ dịch vụ địa phương (nhà hàng, khách sạn, tour, sửa chữa...) kèm địa chỉ, số điện thoại, đánh giá.
-- [Đặc sản](https://www.hungniwaco.com/dac-san): Giới thiệu đặc sản Ninh Thuận (nho, táo, mắm, thuốc lá...) kèm giá tham khảo.
+- [Đặc sản](https://www.hungniwaco.com/dac-san): Giới thiệu đặc sản Ninh Thuận (nho, táo, tỏi, mực một nắng, rượu vang...) để du khách biết và ghé thăm.
 - [Cẩm nang địa danh](https://www.hungniwaco.com/dia-danh): Hướng dẫn tham quan các địa danh, điểm du lịch tại Phan Rang - Ninh Thuận.
 - [Tin tức](https://www.hungniwaco.com/tin-tuc): Tin tức thời sự địa phương.
 - [Bài viết](https://www.hungniwaco.com/bai-viet): Bài viết chuyên sâu, chia sẻ kinh nghiệm về đời sống, du lịch, văn hoá địa phương.

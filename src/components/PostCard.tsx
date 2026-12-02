@@ -18,7 +18,9 @@ const basePathByType: Record<Post["type"], string> = {
 export default function PostCard({ post, locale }: { post: Post; locale: Locale }) {
   const d = getDictionary(locale);
   const category = getLocalizedCategoryById(post.categoryId, locale);
-  const price = formatCurrency(post.price ?? undefined, locale);
+  // Đặc sản chỉ để giới thiệu cho du khách: không hiển thị giá/đánh giá.
+  const isSpecialty = post.type === "dac_san";
+  const price = isSpecialty ? undefined : formatCurrency(post.price ?? undefined, locale);
   const href = `${basePathByType[post.type]}/${post.slug}`;
 
   return (
@@ -50,13 +52,13 @@ export default function PostCard({ post, locale }: { post: Post; locale: Locale 
           {post.title}
         </h3>
 
-        {(price || post.priceLabel) && (
+        {!isSpecialty && (price || post.priceLabel) && (
           <p className="text-brand-600 dark:text-brand-400 font-bold text-xl mb-2">
             {price ?? post.priceLabel}
           </p>
         )}
 
-        {post.rating !== undefined && (
+        {!isSpecialty && post.rating !== undefined && (
           <div className="flex items-center gap-2 mb-2">
             <StarRating rating={post.rating} size={14} />
             <span className="text-xs text-gray-500 dark:text-gray-400">
