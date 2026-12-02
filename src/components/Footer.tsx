@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Globe, MapPin, Eye } from "lucide-react";
-import { DEMO_CONTENT } from "@/lib/site";
+import { Globe, MapPin, Phone, Eye } from "lucide-react";
+import { CONTACT, DEMO_CONTENT } from "@/lib/site";
 import { getVisitorStats } from "@/lib/mock-data";
 import { formatNumber } from "@/lib/format";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -61,6 +61,10 @@ export default async function Footer() {
             <li className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-accent-500 shrink-0" />
               <span>{d.footer.address}</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <Phone className="w-5 h-5 text-accent-500 shrink-0" />
+              <a href={`tel:${CONTACT.phoneTel}`} className="hover:text-white transition-colors">{CONTACT.phoneDisplay} (Zalo)</a>
             </li>
           </ul>
         </div>

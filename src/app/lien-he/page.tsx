@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { MapPin } from "lucide-react";
+import { MapPin, Phone, Globe, UserRound } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbListJsonLd } from "@/lib/seo";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { CONTACT, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
@@ -27,8 +27,16 @@ export default async function LienHePage() {
           url: SITE_URL,
           address: {
             "@type": "PostalAddress",
-            addressLocality: d.staticPages.lienHe.addressValue,
+            addressLocality: "Phan Rang",
+            addressRegion: "Khánh Hòa",
             addressCountry: "VN",
+          },
+          telephone: CONTACT.phoneTel,
+          contactPoint: {
+            "@type": "ContactPoint",
+            telephone: CONTACT.phoneTel,
+            contactType: "customer service",
+            availableLanguage: ["vi", "en"],
           },
         }}
       />
@@ -56,6 +64,31 @@ export default async function LienHePage() {
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   {d.staticPages.lienHe.addressValue}
                 </p>
+              </div>
+            </div>
+            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl p-5 flex items-start gap-3">
+              <Phone className="w-5 h-5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" />
+              <div>
+                <p className="font-semibold text-gray-900 dark:text-white text-sm">{d.staticPages.lienHe.phoneLabel}</p>
+                <p className="text-sm">
+                  <a href={`tel:${CONTACT.phoneTel}`} className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600">{CONTACT.phoneDisplay}</a>
+                  {" · "}
+                  <a href={CONTACT.zaloUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600">Zalo</a>
+                </p>
+              </div>
+            </div>
+            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl p-5 flex items-start gap-3">
+              <Globe className="w-5 h-5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" />
+              <div>
+                <p className="font-semibold text-gray-900 dark:text-white text-sm">{d.staticPages.lienHe.websiteLabel}</p>
+                <a href={CONTACT.website} className="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600">{CONTACT.website.replace("https://", "")}</a>
+              </div>
+            </div>
+            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl p-5 flex items-start gap-3">
+              <UserRound className="w-5 h-5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0" />
+              <div>
+                <p className="font-semibold text-gray-900 dark:text-white text-sm">{d.staticPages.lienHe.authorLabel}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">{CONTACT.name}</p>
               </div>
             </div>
           </div>

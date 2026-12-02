@@ -167,6 +167,7 @@ _Cập nhật lần cuối: phiên làm việc 02/07/2026 — thêm mục Tin T�
 ## Chế độ dữ liệu mẫu `DEMO_CONTENT` (thêm 01/12/2026)
 - Công tắc ở `src/lib/site.ts`. Khi `true`: ẩn tin tức, đánh giá, số điện thoại, bộ đếm truy cập; hiện thông báo bản thử nghiệm; gửi `X-Robots-Tag: noindex` cho trang chủ và các mục dữ liệu mẫu (`next.config.ts`) và bỏ chúng khỏi `sitemap.ts` (hai danh sách này phải khớp nhau).
 - CHỈ đặt `false` sau khi đã thay hết dữ liệu mẫu bằng dữ liệu thật: mảng `sample*` trong `mock-data.ts` vẫn chứa số điện thoại, đánh giá và tin tức gán cho cơ quan nhà nước.
-- `SITE_URL` mặc định là `https://phanrang.vercel.app`. KHÔNG dùng `phanrang.vn` (website khác).
+- `SITE_URL` mặc định là `https://www.hungniwaco.com` (từ `CONTACT.website` trong `src/lib/site.ts`, đổi ngày 02/12/2026 theo thông tin chủ website cung cấp). KHÔNG dùng `phanrang.vn` (website khác).
+- Thông tin liên hệ thật nằm ở `CONTACT` trong `src/lib/site.ts` (người soạn Nguyễn Hữu Hùng, điện thoại/Zalo, website); địa chỉ hiển thị: Phan Rang - Khánh Hòa. Chưa có email: đừng thêm email giữ chỗ.
 - Trang Liên hệ không có form vì chưa có nơi nhận. Footer và trang Liên hệ đã bỏ số điện thoại, email giữ chỗ.
 - `generateStaticParams` đã bỏ khỏi `tin-tuc/[slug]`: danh sách rỗng khiến trang lỗi 500.

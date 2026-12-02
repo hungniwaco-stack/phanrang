@@ -75,7 +75,7 @@ export const dictionary = {
         traCuuHanhChinh: "Tra cứu hành chính",
       },
       contactTitle: "Liên hệ",
-      address: "Thành phố Phan Rang - Tháp Chàm, Tỉnh Ninh Thuận",
+      address: "Phan Rang - Khánh Hòa",
       copyright: `© ${new Date().getFullYear()} PhanRang.vn - Nền tảng kết nối địa phương.`,
       visits: "lượt truy cập",
       online: "đang online",
@@ -159,8 +159,8 @@ export const dictionary = {
       postAnother: "Đăng tin khác",
     },
     contactForm: {
-      unavailableTitle: "Kênh liên hệ chưa hoạt động",
-      unavailableBody: "Website đang thử nghiệm nên chưa nhận được tin nhắn. Vui lòng quay lại sau.",
+      unavailableTitle: "Chưa có biểu mẫu liên hệ",
+      unavailableBody: "Vui lòng liên hệ trực tiếp qua điện thoại hoặc Zalo:",
     },
     demo: {
       banner: "Bản thử nghiệm: tin đăng, dịch vụ, địa điểm, bài viết trên trang là dữ liệu mẫu. Giá, địa chỉ và thông tin chưa được kiểm chứng.",
@@ -364,11 +364,10 @@ export const dictionary = {
         heroSubtitle:
           "Hợp tác quảng cáo, hỗ trợ tin đăng và góp ý.",
         addressLabel: "Địa chỉ",
-        addressValue: "Thành phố Phan Rang - Tháp Chàm, Tỉnh Ninh Thuận",
-        phoneLabel: "Điện thoại",
-        emailLabel: "Email",
-        hoursLabel: "Giờ làm việc",
-        hoursValue: "Thứ 2 - Thứ 7: 8:00 - 17:30",
+        addressValue: "Phan Rang - Khánh Hòa",
+        phoneLabel: "Điện thoại / Zalo",
+        websiteLabel: "Website",
+        authorLabel: "Người soạn",
       },
     },
     searchPage: {
@@ -492,7 +491,7 @@ export const dictionary = {
         traCuuHanhChinh: "Administrative Lookup",
       },
       contactTitle: "Contact",
-      address: "Phan Rang - Thap Cham City, Ninh Thuan Province",
+      address: "Phan Rang - Khanh Hoa",
       copyright: `© ${new Date().getFullYear()} PhanRang.vn - Local connection platform.`,
       visits: "visits",
       online: "online now",
@@ -576,8 +575,8 @@ export const dictionary = {
       postAnother: "Post another listing",
     },
     contactForm: {
-      unavailableTitle: "Contact channel not available yet",
-      unavailableBody: "This site is in testing and cannot receive messages yet. Please check back later.",
+      unavailableTitle: "No contact form yet",
+      unavailableBody: "Please contact us directly by phone or Zalo:",
     },
     demo: {
       banner: "Preview version: listings, services, places and articles are sample data. Prices, addresses and details are unverified.",
@@ -781,11 +780,10 @@ export const dictionary = {
         heroSubtitle:
           "Advertising, listing support and feedback.",
         addressLabel: "Address",
-        addressValue: "Phan Rang - Thap Cham City, Ninh Thuan Province",
-        phoneLabel: "Phone",
-        emailLabel: "Email",
-        hoursLabel: "Business hours",
-        hoursValue: "Mon - Sat: 8:00 AM - 5:30 PM",
+        addressValue: "Phan Rang - Khanh Hoa",
+        phoneLabel: "Phone / Zalo",
+        websiteLabel: "Website",
+        authorLabel: "Compiled by",
       },
     },
     searchPage: {
