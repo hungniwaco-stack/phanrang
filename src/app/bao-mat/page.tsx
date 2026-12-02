@@ -4,8 +4,8 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export const metadata: Metadata = {
-  title: "Chính Sách Bảo Mật | PhanRang.vn",
-  description: "Chính sách bảo mật thông tin người dùng của PhanRang.vn.",
+  title: "Chính Sách Bảo Mật | hungniwaco.com",
+  description: "Chính sách bảo mật thông tin người dùng của hungniwaco.com.",
 };
 
 export default async function BaoMatPage() {

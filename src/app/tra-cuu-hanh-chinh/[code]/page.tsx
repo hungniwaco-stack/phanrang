@@ -35,8 +35,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { code } = await params;
   const province = getProvinceByCode(code);
-  if (!province) return { title: "Không tìm thấy | PhanRang.vn" };
-  const title = `${province.fullName} - Danh sách Phường Xã sau Sáp Nhập 2025 (Mã ${province.code}) | PhanRang.vn`;
+  if (!province) return { title: "Không tìm thấy | hungniwaco.com" };
+  const title = `${province.fullName} - Danh sách Phường Xã sau Sáp Nhập 2025 (Mã ${province.code}) | hungniwaco.com`;
   const description = `Tra cứu đầy đủ ${province.wardCount} phường, xã trực thuộc ${province.fullName} (mã ${province.code}) sau sáp nhập 2025: ${breakdownText(province)}. Tên gọi tiếng Việt, tiếng Anh và lịch sử sáp nhập từng phường xã.`;
   return {
     title,

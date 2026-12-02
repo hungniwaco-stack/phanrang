@@ -72,14 +72,14 @@ export const articleTranslations: Record<string, ArticleTranslation> = {
     category: "Travel",
   },
   "art-6": {
-    title: "How to post an effective classified ad on PhanRang.vn",
+    title: "How to post an effective classified ad on hungniwaco.com",
     excerpt:
       "Tips on writing titles, choosing photos, and describing your product so your listing reaches more buyers.",
     content: [
       "An effective listing starts with a clear title: highlight the product/service name, key features, and location (ward/commune) so it's easy for viewers to find.",
       "Photos should be taken in good lighting, from multiple angles (for goods) or showing the actual space (for services and real estate).",
       "The description should be honest about condition, with a clear price (or 'contact for price' if negotiable), plus accurate contact information.",
-      "After you submit your listing, PhanRang.vn's moderation team will review it within 24 hours before it goes live.",
+      "After you submit your listing, hungniwaco.com's moderation team will review it within 24 hours before it goes live.",
     ],
     category: "Guide",
   },

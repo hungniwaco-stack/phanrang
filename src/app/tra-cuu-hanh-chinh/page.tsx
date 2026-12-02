@@ -16,7 +16,7 @@ import {
 import { formatNumber } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 
-const TITLE = "Danh sách 34 Tỉnh Thành Việt Nam sau Sáp Nhập 2025 - Tra cứu Mã, Phường Xã | PhanRang.vn";
+const TITLE = "Danh sách 34 Tỉnh Thành Việt Nam sau Sáp Nhập 2025 - Tra cứu Mã, Phường Xã | hungniwaco.com";
 const DESCRIPTION =
   "Tra cứu đầy đủ danh sách 34 tỉnh, thành phố Việt Nam sau sáp nhập 2025: mã hành chính, tên gọi tiếng Việt/tiếng Anh, và toàn bộ 3.321 phường, xã trực thuộc từng tỉnh.";
 

@@ -9,8 +9,8 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export const metadata: Metadata = {
-  title: "Liên Hệ Quảng Cáo | PhanRang.vn",
-  description: "Liên hệ hợp tác quảng cáo, góp ý hoặc hỗ trợ trên PhanRang.vn.",
+  title: "Liên Hệ Quảng Cáo | hungniwaco.com",
+  description: "Liên hệ hợp tác quảng cáo, góp ý hoặc hỗ trợ trên hungniwaco.com.",
 };
 
 export default async function LienHePage() {

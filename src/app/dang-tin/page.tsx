@@ -6,7 +6,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export const metadata: Metadata = {
-  title: "Đăng Tin Miễn Phí | PhanRang.vn",
+  title: "Đăng Tin Miễn Phí | hungniwaco.com",
   description: "Đăng tin rao vặt, dịch vụ, đặc sản miễn phí tại Phan Rang - Ninh Thuận.",
 };
 

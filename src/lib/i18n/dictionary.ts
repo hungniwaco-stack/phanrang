@@ -76,7 +76,7 @@ export const dictionary = {
       },
       contactTitle: "Liên hệ",
       address: "Phan Rang - Khánh Hòa",
-      copyright: `© ${new Date().getFullYear()} PhanRang.vn - Nền tảng kết nối địa phương.`,
+      copyright: `© ${new Date().getFullYear()} hungniwaco.com - Nền tảng kết nối địa phương.`,
       visits: "lượt truy cập",
       online: "đang online",
     },
@@ -154,7 +154,7 @@ export const dictionary = {
       submitting: "Đang gửi tin...",
       submit: "Gửi tin đăng",
       successTitle: "Đã ghi nhận tin đăng của bạn!",
-      successBody: "Tin đăng đang chờ đội ngũ kiểm duyệt PhanRang.vn xét duyệt (thường trong vòng 24 giờ) trước khi hiển thị công khai.",
+      successBody: "Tin đăng đang chờ đội ngũ kiểm duyệt hungniwaco.com xét duyệt (thường trong vòng 24 giờ) trước khi hiển thị công khai.",
       demoNote: "Chế độ demo: website hiện dùng dữ liệu mẫu, chưa kết nối Supabase thật nên tin đăng này chưa được lưu vào cơ sở dữ liệu. Kết nối Supabase để tin đăng thật của bạn được lưu và duyệt.",
       postAnother: "Đăng tin khác",
     },
@@ -236,7 +236,7 @@ export const dictionary = {
       referencePriceLabel: "Mức giá tham khảo",
       productPriceLabel: "Giá tham khảo",
       disclaimerClassifieds:
-        "Vui lòng kiểm tra kỹ hàng hóa/dịch vụ trước khi giao dịch. PhanRang.vn không chịu trách nhiệm với các giao dịch trực tiếp giữa người mua và người bán.",
+        "Vui lòng kiểm tra kỹ hàng hóa/dịch vụ trước khi giao dịch. hungniwaco.com không chịu trách nhiệm với các giao dịch trực tiếp giữa người mua và người bán.",
       relatedListings: "Tin đăng liên quan",
       relatedServices: "Dịch vụ liên quan",
       relatedProducts: "Sản phẩm liên quan",
@@ -244,7 +244,7 @@ export const dictionary = {
       relatedArticles: "Bài viết liên quan",
       relatedNews: "Tin liên quan",
       sourceLabel: "Nguồn",
-      sourceNote: "PhanRang.vn tổng hợp và biên tập lại để phù hợp với độc giả địa phương.",
+      sourceNote: "hungniwaco.com tổng hợp và biên tập lại để phù hợp với độc giả địa phương.",
       authorLabel: "Tác giả",
       readTimeLabel: "phút đọc",
       openHoursLabel: "Giờ mở cửa",
@@ -282,7 +282,7 @@ export const dictionary = {
           {
             title: "4. Chờ kiểm duyệt",
             description:
-              "Sau khi gửi, đội ngũ kiểm duyệt PhanRang.vn sẽ xét duyệt trong vòng 24 giờ. Tin đăng vi phạm quy định sẽ bị từ chối và thông báo lý do.",
+              "Sau khi gửi, đội ngũ kiểm duyệt hungniwaco.com sẽ xét duyệt trong vòng 24 giờ. Tin đăng vi phạm quy định sẽ bị từ chối và thông báo lý do.",
           },
         ],
         ctaText: "Sẵn sàng đăng tin đầu tiên của bạn?",
@@ -291,7 +291,7 @@ export const dictionary = {
       quyDinh: {
         breadcrumb: "Quy Định Sử Dụng",
         heroTitle: "Quy Định Sử Dụng",
-        heroSubtitle: "Áp dụng cho tất cả người dùng đăng tin và tương tác trên nền tảng PhanRang.vn.",
+        heroSubtitle: "Áp dụng cho tất cả người dùng đăng tin và tương tác trên nền tảng hungniwaco.com.",
         sections: [
           {
             title: "1. Nội dung tin đăng",
@@ -314,29 +314,29 @@ export const dictionary = {
             title: "3. Kiểm duyệt & xử lý vi phạm",
             items: [
               "Mọi tin đăng đều được đội ngũ kiểm duyệt xem xét trước khi hiển thị công khai, thời gian duyệt trong vòng 24 giờ.",
-              "PhanRang.vn có quyền từ chối, gỡ bỏ hoặc yêu cầu chỉnh sửa tin đăng vi phạm quy định mà không cần báo trước.",
+              "hungniwaco.com có quyền từ chối, gỡ bỏ hoặc yêu cầu chỉnh sửa tin đăng vi phạm quy định mà không cần báo trước.",
               "Tài khoản vi phạm nhiều lần có thể bị hạn chế hoặc khóa quyền đăng tin.",
             ],
           },
           {
             title: "4. Giao dịch giữa các bên",
             items: [
-              "PhanRang.vn là nền tảng trung gian kết nối thông tin, không tham gia và không chịu trách nhiệm đối với các giao dịch mua bán trực tiếp giữa người dùng.",
+              "hungniwaco.com là nền tảng trung gian kết nối thông tin, không tham gia và không chịu trách nhiệm đối với các giao dịch mua bán trực tiếp giữa người dùng.",
               "Người dùng cần tự kiểm tra, xác minh thông tin và thận trọng khi giao dịch, đặc biệt với các giao dịch giá trị lớn.",
             ],
           },
         ],
-        lastUpdated: "Cập nhật lần cuối: 01/07/2026. PhanRang.vn có thể điều chỉnh quy định này để phù hợp với quy định pháp luật hiện hành và nhu cầu vận hành nền tảng.",
+        lastUpdated: "Cập nhật lần cuối: 01/07/2026. hungniwaco.com có thể điều chỉnh quy định này để phù hợp với quy định pháp luật hiện hành và nhu cầu vận hành nền tảng.",
       },
       baoMat: {
         breadcrumb: "Chính Sách Bảo Mật",
         heroTitle: "Chính Sách Bảo Mật",
-        heroSubtitle: "PhanRang.vn cam kết bảo vệ thông tin cá nhân của người dùng theo chính sách dưới đây.",
+        heroSubtitle: "hungniwaco.com cam kết bảo vệ thông tin cá nhân của người dùng theo chính sách dưới đây.",
         sections: [
           {
             title: "1. Thông tin chúng tôi thu thập",
             content:
-              "Khi bạn đăng tin hoặc liên hệ qua PhanRang.vn, chúng tôi thu thập các thông tin bạn cung cấp trực tiếp như họ tên, số điện thoại, địa chỉ và nội dung tin đăng. Chúng tôi không thu thập thông tin tài chính hay mật khẩu của bên thứ ba.",
+              "Khi bạn đăng tin hoặc liên hệ qua hungniwaco.com, chúng tôi thu thập các thông tin bạn cung cấp trực tiếp như họ tên, số điện thoại, địa chỉ và nội dung tin đăng. Chúng tôi không thu thập thông tin tài chính hay mật khẩu của bên thứ ba.",
           },
           {
             title: "2. Mục đích sử dụng thông tin",
@@ -356,7 +356,7 @@ export const dictionary = {
           {
             title: "5. Cookie và công nghệ theo dõi",
             content:
-              "PhanRang.vn có thể sử dụng cookie để ghi nhớ tùy chọn hiển thị và cải thiện trải nghiệm duyệt web. Bạn có thể tắt cookie trong cài đặt trình duyệt, tuy nhiên một số tính năng có thể hoạt động không đầy đủ.",
+              "hungniwaco.com có thể sử dụng cookie để ghi nhớ tùy chọn hiển thị và cải thiện trải nghiệm duyệt web. Bạn có thể tắt cookie trong cài đặt trình duyệt, tuy nhiên một số tính năng có thể hoạt động không đầy đủ.",
           },
         ],
         contactNote: "Nếu có bất kỳ thắc mắc nào về chính sách bảo mật, vui lòng liên hệ qua trang",
@@ -407,7 +407,7 @@ export const dictionary = {
       backToList: "Quay lại danh sách tỉnh/thành",
       wardSearchPlaceholder: "Tìm phường/xã theo tên hoặc mã...",
       wardEmptyText: "Không tìm thấy phường/xã phù hợp.",
-      sourceNote: "Dữ liệu tổng hợp từ danh mục đơn vị hành chính Việt Nam (bộ dữ liệu mở, không thuộc nội dung Cẩm nang du lịch của PhanRang.vn).",
+      sourceNote: "Dữ liệu tổng hợp từ danh mục đơn vị hành chính Việt Nam (bộ dữ liệu mở, không thuộc nội dung Cẩm nang du lịch của hungniwaco.com).",
       nationwideStatsTitle: "Số liệu toàn quốc",
       totalProvinces: "tỉnh/thành phố",
       totalWards: "phường/xã trực thuộc",
@@ -496,7 +496,7 @@ export const dictionary = {
       },
       contactTitle: "Contact",
       address: "Phan Rang - Khanh Hoa",
-      copyright: `© ${new Date().getFullYear()} PhanRang.vn - Local connection platform.`,
+      copyright: `© ${new Date().getFullYear()} hungniwaco.com - Local connection platform.`,
       visits: "visits",
       online: "online now",
     },
@@ -574,7 +574,7 @@ export const dictionary = {
       submitting: "Submitting...",
       submit: "Submit listing",
       successTitle: "Your listing has been received!",
-      successBody: "Your listing is awaiting review by the PhanRang.vn moderation team (usually within 24 hours) before it goes live.",
+      successBody: "Your listing is awaiting review by the hungniwaco.com moderation team (usually within 24 hours) before it goes live.",
       demoNote: "Demo mode: this site is currently running on sample data and isn't connected to a real Supabase database yet, so this listing wasn't actually saved. Connect Supabase so real listings get saved and reviewed.",
       postAnother: "Post another listing",
     },
@@ -656,7 +656,7 @@ export const dictionary = {
       referencePriceLabel: "Reference price",
       productPriceLabel: "Reference price",
       disclaimerClassifieds:
-        "Please carefully inspect the goods/service before transacting. PhanRang.vn is not responsible for direct transactions between buyers and sellers.",
+        "Please carefully inspect the goods/service before transacting. hungniwaco.com is not responsible for direct transactions between buyers and sellers.",
       relatedListings: "Related listings",
       relatedServices: "Related services",
       relatedProducts: "Related products",
@@ -664,7 +664,7 @@ export const dictionary = {
       relatedArticles: "Related articles",
       relatedNews: "Related news",
       sourceLabel: "Source",
-      sourceNote: "Compiled and edited by PhanRang.vn for local readers.",
+      sourceNote: "Compiled and edited by hungniwaco.com for local readers.",
       authorLabel: "Author",
       readTimeLabel: "min read",
       openHoursLabel: "Opening hours",
@@ -702,7 +702,7 @@ export const dictionary = {
           {
             title: "4. Wait for moderation",
             description:
-              "After submitting, the PhanRang.vn moderation team will review it within 24 hours. Listings that violate the rules will be rejected with a reason.",
+              "After submitting, the hungniwaco.com moderation team will review it within 24 hours. Listings that violate the rules will be rejected with a reason.",
           },
         ],
         ctaText: "Ready to post your first listing?",
@@ -711,7 +711,7 @@ export const dictionary = {
       quyDinh: {
         breadcrumb: "Terms of Use",
         heroTitle: "Terms of Use",
-        heroSubtitle: "Applies to all users posting listings and interacting on the PhanRang.vn platform.",
+        heroSubtitle: "Applies to all users posting listings and interacting on the hungniwaco.com platform.",
         sections: [
           {
             title: "1. Listing content",
@@ -734,29 +734,29 @@ export const dictionary = {
             title: "3. Moderation & handling of violations",
             items: [
               "All listings are reviewed by our moderation team before being published publicly, usually within 24 hours.",
-              "PhanRang.vn reserves the right to reject, remove, or request edits to listings that violate these terms without prior notice.",
+              "hungniwaco.com reserves the right to reject, remove, or request edits to listings that violate these terms without prior notice.",
               "Accounts with repeated violations may have posting privileges restricted or revoked.",
             ],
           },
           {
             title: "4. Transactions between parties",
             items: [
-              "PhanRang.vn is an intermediary platform connecting information; it does not participate in and is not responsible for direct transactions between users.",
+              "hungniwaco.com is an intermediary platform connecting information; it does not participate in and is not responsible for direct transactions between users.",
               "Users should independently verify information and exercise caution when transacting, especially for high-value transactions.",
             ],
           },
         ],
-        lastUpdated: "Last updated: July 1, 2026. PhanRang.vn may amend these terms to comply with applicable law and platform operating needs.",
+        lastUpdated: "Last updated: July 1, 2026. hungniwaco.com may amend these terms to comply with applicable law and platform operating needs.",
       },
       baoMat: {
         breadcrumb: "Privacy Policy",
         heroTitle: "Privacy Policy",
-        heroSubtitle: "PhanRang.vn is committed to protecting users' personal information under the policy below.",
+        heroSubtitle: "hungniwaco.com is committed to protecting users' personal information under the policy below.",
         sections: [
           {
             title: "1. Information we collect",
             content:
-              "When you post a listing or contact us via PhanRang.vn, we collect information you provide directly, such as your name, phone number, address, and listing content. We do not collect financial information or third-party passwords.",
+              "When you post a listing or contact us via hungniwaco.com, we collect information you provide directly, such as your name, phone number, address, and listing content. We do not collect financial information or third-party passwords.",
           },
           {
             title: "2. Purpose of use",
@@ -776,7 +776,7 @@ export const dictionary = {
           {
             title: "5. Cookies and tracking technology",
             content:
-              "PhanRang.vn may use cookies to remember display preferences and improve browsing experience. You can disable cookies in your browser settings, though some features may not work fully.",
+              "hungniwaco.com may use cookies to remember display preferences and improve browsing experience. You can disable cookies in your browser settings, though some features may not work fully.",
           },
         ],
         contactNote: "If you have any questions about this privacy policy, please contact us via the",
@@ -827,7 +827,7 @@ export const dictionary = {
       backToList: "Back to province list",
       wardSearchPlaceholder: "Search ward/commune by name or code...",
       wardEmptyText: "No matching ward/commune found.",
-      sourceNote: "Data compiled from Vietnam's administrative units directory (open dataset, not part of PhanRang.vn's travel guide content).",
+      sourceNote: "Data compiled from Vietnam's administrative units directory (open dataset, not part of hungniwaco.com's travel guide content).",
       nationwideStatsTitle: "Nationwide figures",
       totalProvinces: "provinces/cities",
       totalWards: "wards/communes",

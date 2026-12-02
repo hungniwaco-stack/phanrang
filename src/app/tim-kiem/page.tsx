@@ -8,7 +8,7 @@ import { getDictionary } from "@/lib/i18n/dictionary";
 import { getLocalizedSearchAll } from "@/lib/i18n/localize";
 
 export const metadata: Metadata = {
-  title: "Tìm kiếm | PhanRang.vn",
+  title: "Tìm kiếm | hungniwaco.com",
 };
 
 export default async function TimKiemPage({

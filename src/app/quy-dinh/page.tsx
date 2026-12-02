@@ -4,8 +4,8 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export const metadata: Metadata = {
-  title: "Quy Định Sử Dụng | PhanRang.vn",
-  description: "Quy định sử dụng dịch vụ đăng tin và tương tác trên PhanRang.vn.",
+  title: "Quy Định Sử Dụng | hungniwaco.com",
+  description: "Quy định sử dụng dịch vụ đăng tin và tương tác trên hungniwaco.com.",
 };
 
 export default async function QuyDinhPage() {

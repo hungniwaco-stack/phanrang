@@ -7,8 +7,8 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export const metadata: Metadata = {
-  title: "Hướng Dẫn Đăng Tin | PhanRang.vn",
-  description: "Hướng dẫn cách đăng tin rao vặt, dịch vụ, đặc sản hiệu quả trên PhanRang.vn.",
+  title: "Hướng Dẫn Đăng Tin | hungniwaco.com",
+  description: "Hướng dẫn cách đăng tin rao vặt, dịch vụ, đặc sản hiệu quả trên hungniwaco.com.",
 };
 
 const stepIcons = [ListChecks, FileText, ImageIcon, ShieldCheck];

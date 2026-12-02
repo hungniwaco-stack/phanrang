@@ -26,7 +26,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) return { title: "Không tìm thấy bài viết" };
-  return { title: `${article.title} | PhanRang.vn`, description: article.excerpt };
+  return { title: `${article.title} | hungniwaco.com`, description: article.excerpt };
 }
 
 export default async function BaiVietDetailPage({
