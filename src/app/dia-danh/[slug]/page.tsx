@@ -1,14 +1,16 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin, Clock, ArrowLeft, Sparkle } from "lucide-react";
+import { MapPin, Clock, ArrowLeft, Sparkle, ExternalLink } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import JsonLd from "@/components/JsonLd";
 import PostCard from "@/components/PostCard";
 import StarRating from "@/components/StarRating";
 import ReviewList from "@/components/ReviewList";
 import { getPostBySlug, getPostsByType } from "@/lib/mock-data";
+import { formatDate } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 import { breadcrumbListJsonLd } from "@/lib/seo";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -33,7 +35,62 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return { title: "Không tìm thấy địa danh" };
-  return { title: `${post.title} | Cẩm Nang Địa Danh Phan Rang`, description: post.description };
+  return {
+    title: `${post.title} | Cẩm Nang Địa Danh Phan Rang`,
+    description: post.description,
+    // Chỉ bài thật (đã kiểm chứng) được index; bài mẫu vẫn noindex.
+    robots: post.verifiedAt ? { index: true, follow: true } : { index: false, follow: false },
+  };
+}
+
+// Quy ước content: "## " = tiêu đề phụ, "- " = mục danh sách, còn lại = đoạn văn.
+function renderContent(content: string[], leadFirst: boolean): ReactNode[] {
+  const out: ReactNode[] = [];
+  let items: string[] = [];
+  const flush = (key: number) => {
+    if (!items.length) return;
+    out.push(
+      <ul key={`ul-${key}`} className="list-disc pl-5 mb-4 space-y-1.5 text-gray-600 dark:text-gray-300">
+        {items.map((t, i) => (
+          <li key={i}>{t}</li>
+        ))}
+      </ul>
+    );
+    items = [];
+  };
+  content.forEach((line, idx) => {
+    if (line.startsWith("- ")) {
+      items.push(line.slice(2));
+      return;
+    }
+    flush(idx);
+    if (line.startsWith("## ")) {
+      out.push(
+        <h3 key={idx} className="text-base md:text-lg font-bold text-gray-900 dark:text-white mt-6 mb-2">
+          {line.slice(3)}
+        </h3>
+      );
+    } else {
+      const lead = leadFirst && idx === 0 ? " font-medium text-gray-800 dark:text-gray-100" : "";
+      out.push(
+        <p key={idx} className={`text-gray-600 dark:text-gray-300 mb-3 leading-relaxed${lead}`}>
+          {line}
+        </p>
+      );
+    }
+  });
+  flush(content.length);
+  return out;
+}
+
+function ImageCredit({ credit }: { credit: { text: string; href: string } }) {
+  return (
+    <figcaption className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+      <a href={credit.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-2">
+        {credit.text}
+      </a>
+    </figcaption>
+  );
 }
 
 export default async function DiaDanhDetailPage({
@@ -52,6 +109,10 @@ export default async function DiaDanhDetailPage({
   const related = getLocalizedRelatedPosts(post, undefined, locale);
   const reviews = getLocalizedReviewsForPost(post.id, locale);
   const avgRating = getAverageRating(post.id) ?? post.rating;
+  const isReal = !!post.verifiedAt; // bài thật: có nguồn, người soạn, ngày kiểm chứng
+  const hasCoords = post.lat !== undefined && post.lng !== undefined;
+  const mapUrl = hasCoords ? `https://www.google.com/maps?q=${post.lat},${post.lng}` : undefined;
+  const absoluteImage = post.images[0].startsWith("/") ? `${SITE_URL}${post.images[0]}` : post.images[0];
 
   return (
     <main className="flex-1">
@@ -61,8 +122,9 @@ export default async function DiaDanhDetailPage({
           "@type": "TouristAttraction",
           name: post.title,
           description: post.description,
-          image: post.images[0],
+          image: absoluteImage,
           url: `${SITE_URL}/dia-danh/${post.slug}`,
+          ...(hasCoords ? { geo: { "@type": "GeoCoordinates", latitude: post.lat, longitude: post.lng } } : {}),
           address: {
             "@type": "PostalAddress",
             streetAddress: post.address,
@@ -105,9 +167,12 @@ export default async function DiaDanhDetailPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-4">
           <div className="lg:col-span-2">
-            <div className="relative w-full h-72 md:h-96 rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-700 mb-6">
-              <Image src={post.images[0]} alt={post.title} fill className="object-cover" priority sizes="(max-width: 1024px) 100vw, 66vw" />
-            </div>
+            <figure className="mb-6">
+              <div className="relative w-full h-72 md:h-96 rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-700">
+                <Image src={post.images[0]} alt={post.title} fill className="object-cover" priority sizes="(max-width: 1024px) 100vw, 66vw" />
+              </div>
+              {post.imageCredits?.[0] && <ImageCredit credit={post.imageCredits[0]} />}
+            </figure>
 
             {category && (
               <span className="text-xs font-semibold text-accent-600 bg-accent-50 dark:bg-accent-900/30 dark:text-accent-400 px-2 py-1 rounded-md mb-3 inline-block w-fit">
@@ -149,13 +214,45 @@ export default async function DiaDanhDetailPage({
 
             <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none mb-10">
               <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">{d.detailPages.introduction}</h2>
-              {post.content.map((paragraph, idx) => (
-                <p key={idx} className="text-gray-600 dark:text-gray-300 mb-3 leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
+              {renderContent(post.content, isReal)}
             </div>
 
+            {post.images.length > 1 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                {post.images.slice(1).map((src, i) => (
+                  <figure key={src}>
+                    <div className="relative w-full h-56 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-700">
+                      <Image src={src} alt={`${post.title} (${i + 2})`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 33vw" />
+                    </div>
+                    {post.imageCredits?.[i + 1] && <ImageCredit credit={post.imageCredits[i + 1]} />}
+                  </figure>
+                ))}
+              </div>
+            )}
+
+            {isReal && (
+              <section className="mb-10 text-sm text-gray-600 dark:text-gray-300 border-t border-gray-100 dark:border-gray-700 pt-6">
+                {post.sources && post.sources.length > 0 && (
+                  <>
+                    <h2 className="font-bold text-gray-900 dark:text-white mb-2">{d.detailPages.sourcesTitle}</h2>
+                    <ul className="list-disc pl-5 space-y-1 mb-4">
+                      {post.sources.map((s) => (
+                        <li key={s.url}>
+                          <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600 dark:hover:text-brand-400 underline underline-offset-2">
+                            {s.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <p>
+                  {d.detailPages.compiledBy}: {post.author} · {d.detailPages.verifiedOnLabel} {formatDate(post.verifiedAt!, locale)}
+                </p>
+              </section>
+            )}
+
+            {(!isReal || reviews.length > 0) && (
             <section>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">{d.detailPages.visitorExperience}</h2>
@@ -168,6 +265,7 @@ export default async function DiaDanhDetailPage({
               </div>
               <ReviewList reviews={reviews} locale={locale} />
             </section>
+            )}
           </div>
 
           <aside className="lg:col-span-1 space-y-6">
@@ -183,12 +281,25 @@ export default async function DiaDanhDetailPage({
                   </p>
                 )}
               </div>
-              <Link
-                href="/dich-vu?danh-muc=tour-trai-nghiem"
-                className="mt-5 flex items-center justify-center w-full bg-accent-500 hover:bg-accent-600 text-white px-4 py-3 rounded-lg font-medium transition-colors shadow-sm text-sm"
-              >
-                {d.detailPages.seeNearbyTours}
-              </Link>
+              {mapUrl && (
+                <a
+                  href={mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 flex items-center justify-center gap-2 w-full bg-brand-600 hover:bg-brand-700 text-white px-4 py-3 rounded-lg font-medium transition-colors shadow-sm text-sm"
+                >
+                  <ExternalLink className="w-4 h-4" /> {d.detailPages.viewOnMap}
+                </a>
+              )}
+              {/* Nút này dẫn tới dịch vụ mẫu, nên chỉ hiện ở bài mẫu. */}
+              {!isReal && (
+                <Link
+                  href="/dich-vu?danh-muc=tour-trai-nghiem"
+                  className="mt-5 flex items-center justify-center w-full bg-accent-500 hover:bg-accent-600 text-white px-4 py-3 rounded-lg font-medium transition-colors shadow-sm text-sm"
+                >
+                  {d.detailPages.seeNearbyTours}
+                </Link>
+              )}
             </div>
           </aside>
         </div>

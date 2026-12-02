@@ -80,6 +80,16 @@ export interface Post {
   openHours?: string;
   highlights?: string[];
   region?: Region; // để trống = mặc định Phan Rang - Tháp Chàm (DEFAULT_REGION)
+  // --- Bài địa danh thật (đã kiểm chứng nguồn); bài mẫu không có các trường này ---
+  /** Chỉ hiện bài khi thời điểm này đã qua (ISO có múi giờ). Để trống = hiện ngay. */
+  publishedAt?: string;
+  author?: string; // người soạn
+  verifiedAt?: string; // YYYY-MM-DD; có trường này = bài thật (được index, có khối nguồn)
+  sources?: { title: string; url: string }[];
+  lat?: number; // chỉ điền khi tọa độ đã xác minh
+  lng?: number;
+  /** Chú thích ảnh (tác giả + giấy phép), cùng thứ tự với `images`. */
+  imageCredits?: { text: string; href: string }[];
 }
 
 export interface Review {

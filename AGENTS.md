@@ -171,3 +171,11 @@ _Cập nhật lần cuối: phiên làm việc 02/07/2026 — thêm mục Tin T�
 - Thông tin liên hệ thật nằm ở `CONTACT` trong `src/lib/site.ts` (người soạn Nguyễn Hữu Hùng, điện thoại/Zalo, website); địa chỉ hiển thị: Phan Rang - Khánh Hòa. Chưa có email: đừng thêm email giữ chỗ.
 - Trang Liên hệ không có form vì chưa có nơi nhận. Footer và trang Liên hệ đã bỏ số điện thoại, email giữ chỗ.
 - `generateStaticParams` đã bỏ khỏi `tin-tuc/[slug]`: danh sách rỗng khiến trang lỗi 500.
+
+## Bài địa danh thật theo lộ trình (thêm 02/12/2026)
+- Bài thật nằm ở `src/lib/dia-danh-posts.ts` (không sửa trực tiếp mảng `samplePosts`). Quy ước `content`: dòng `## ` là tiêu đề phụ, `- ` là mục danh sách, đoạn đầu là phần trả lời nhanh. Bài có `verifiedAt` được coi là bài thật: trang chi tiết tự `index`, hiện khối nguồn + người soạn + ngày kiểm chứng, ẩn khối đánh giá/nút tour mẫu, chỉ gợi ý bài thật khác; bài mẫu vẫn `noindex`.
+- `publishedAt` (ISO có múi giờ) điều khiển giờ hiện bài: `getLivePosts()` trong `mock-data.ts` lọc theo giờ lúc gọi; sitemap là `force-dynamic` để tự thêm bài đến giờ. Muốn đăng đợt 2 bài/ngày (07:00 và 19:00 giờ VN) thì đẩy một lần rồi đặt `publishedAt` từng bài. Bài chưa đến giờ vẫn nằm trong mã nguồn GitHub công khai.
+- `/dia-danh` (trang danh sách) vẫn `noindex` bằng header trong `next.config.ts` cho đến khi hết bài mẫu; trang chi tiết tự đặt robots trong `generateMetadata`.
+- Ảnh bài thật: `public/images/dia-danh/<slug>/NN.jpg` (≤1600px, CC0/CC BY, chú thích tác giả + giấy phép qua `imageCredits`). Ảnh gốc tải về `D:\Hungniwaco\CLAUDE\Website Phan Rang\Anh-Dia-Danh`. Tọa độ (`lat`/`lng`) chỉ điền khi đã xác minh; có tọa độ thì hiện nút Google Maps và `geo` trong JSON-LD.
+- Đã có 2 bài cụm 1: `thap-ba-ponagar`, `khu-bao-ton-bien-vinh-nha-trang`. Chưa có bản tiếng Anh (trang EN dùng nội dung VI).
+- Biểu ngữ "Bản thử nghiệm: ... địa điểm ... là dữ liệu mẫu" ở `layout.tsx` hiện chưa phân biệt bài thật.

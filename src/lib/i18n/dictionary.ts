@@ -254,6 +254,10 @@ export const dictionary = {
       callToOrder: "Đặt mua",
       seeNearbyTours: "Xem tour & dịch vụ gần đây",
       breakingNewsLabel: "Tin nóng",
+      compiledBy: "Người soạn",
+      verifiedOnLabel: "Đã kiểm chứng ngày",
+      sourcesTitle: "Nguồn tham khảo",
+      viewOnMap: "Xem trên Google Maps",
     },
     staticPages: {
       huongDan: {
@@ -670,6 +674,10 @@ export const dictionary = {
       callToOrder: "Order now",
       seeNearbyTours: "See nearby tours & services",
       breakingNewsLabel: "Breaking",
+      compiledBy: "Compiled by",
+      verifiedOnLabel: "Verified on",
+      sourcesTitle: "References",
+      viewOnMap: "View on Google Maps",
     },
     staticPages: {
       huongDan: {

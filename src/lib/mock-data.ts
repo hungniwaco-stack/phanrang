@@ -1,6 +1,7 @@
 import type { Article, Category, ContentType, NewsItem, Post, Region, RegionOption, Review, VisitorStats } from "./types";
 import { DEFAULT_REGION, REGIONS } from "./types";
 import { DEMO_CONTENT } from "./site";
+import { diaDanhPosts } from "./dia-danh-posts";
 
 // ---------------------------------------------------------------------------
 // DỮ LIỆU MẪU (MOCK DATA)
@@ -808,22 +809,34 @@ const samplePosts: Post[] = [
   },
 ];
 
-export const posts: Post[] = DEMO_CONTENT
-  ? samplePosts.map((p) => ({ ...p, phone: undefined, rating: undefined, reviewCount: undefined }))
-  : samplePosts;
+// Bài địa danh thật đứng trước bài mẫu để luôn được ưu tiên khi cùng ngày/nổi bật.
+export const posts: Post[] = [
+  ...diaDanhPosts,
+  ...(DEMO_CONTENT
+    ? samplePosts.map((p) => ({ ...p, phone: undefined, rating: undefined, reviewCount: undefined }))
+    : samplePosts),
+];
+
+// Bài có `publishedAt` chỉ hiện khi đã đến giờ (tính lúc gọi, không phải lúc build).
+// Mọi hàm đọc bài đều đi qua đây; sitemap cũng dùng.
+export function getLivePosts(): Post[] {
+  const now = Date.now();
+  return posts.filter((p) => !p.publishedAt || new Date(p.publishedAt).getTime() <= now);
+}
 
 export function getPostsByType(type: ContentType): Post[] {
-  return posts
+  return getLivePosts()
     .filter((p) => p.type === type && p.status === "approved")
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
 
 export function getPostBySlug(slug: string): Post | undefined {
-  return posts.find((p) => p.slug === slug);
+  return getLivePosts().find((p) => p.slug === slug);
 }
 
 export function getFeaturedPosts(type?: ContentType, limit = 4): Post[] {
-  const pool = type ? posts.filter((p) => p.type === type) : posts;
+  const live = getLivePosts();
+  const pool = type ? live.filter((p) => p.type === type) : live;
   const featured = pool.filter((p) => p.featured && p.status === "approved");
   const rest = pool.filter((p) => !p.featured && p.status === "approved");
   return [...featured, ...rest].slice(0, limit);
@@ -834,8 +847,13 @@ export function getLatestPosts(type: ContentType, limit = 4): Post[] {
 }
 
 export function getRelatedPosts(post: Post, limit = 3): Post[] {
-  return posts
-    .filter((p) => p.id !== post.id && p.categoryId === post.categoryId && p.status === "approved")
+  // Bài thật chỉ gợi ý bài thật khác (mọi chuyên mục); bài mẫu giữ cách cũ (cùng chuyên mục).
+  return getLivePosts()
+    .filter((p) =>
+      p.id !== post.id &&
+      p.status === "approved" &&
+      (post.verifiedAt ? !!p.verifiedAt : p.categoryId === post.categoryId)
+    )
     .slice(0, limit);
 }
 
@@ -1177,7 +1195,7 @@ export function searchAll(query: string): SearchResult[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
 
-  const postResults: SearchResult[] = posts
+  const postResults: SearchResult[] = getLivePosts()
     .filter((p) => p.status === "approved")
     .filter(
       (p) =>

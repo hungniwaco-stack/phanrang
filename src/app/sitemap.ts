@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { articles, newsItems, posts } from "@/lib/mock-data";
+import { articles, newsItems, getLivePosts } from "@/lib/mock-data";
 import { getAllProvinces } from "@/lib/administrative/data";
 import { DEMO_CONTENT, SITE_URL } from "@/lib/site";
 import type { ContentType } from "@/lib/types";
@@ -28,6 +28,9 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: "/lien-he", changeFrequency: "yearly", priority: 0.4 },
 ];
 
+// Bài địa danh có giờ đăng (publishedAt) chỉ vào sitemap khi đến giờ, nên phải tính lại mỗi lần gọi.
+export const dynamic = "force-dynamic";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${SITE_URL}${route.path}`,
@@ -36,8 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const postEntries: MetadataRoute.Sitemap = posts
-    .filter((p) => p.status === "approved")
+  const livePosts = getLivePosts().filter((p) => p.status === "approved");
+  // Bài thật (có verifiedAt) luôn được giữ trong sitemap kể cả khi DEMO_CONTENT bật.
+  const realUrls = new Set(
+    livePosts.filter((p) => p.verifiedAt).map((p) => `${SITE_URL}${basePathByType[p.type]}/${p.slug}`)
+  );
+  const postEntries: MetadataRoute.Sitemap = livePosts
     .map((p) => ({
       url: `${SITE_URL}${basePathByType[p.type]}/${p.slug}`,
       lastModified: new Date(p.createdAt),
@@ -71,6 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Khớp với danh sách noindex trong next.config.ts.
   const hidden = /^\/(tin-tuc|bai-viet|dia-danh|dac-san|dich-vu|rao-vat|tim-kiem|dang-tin)(\/|$)/;
   return all.filter(({ url }) => {
+    if (realUrls.has(url)) return true;
     const path = url.slice(SITE_URL.length);
     return path !== "" && !hidden.test(path);
   });
