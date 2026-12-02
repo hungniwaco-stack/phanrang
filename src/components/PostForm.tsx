@@ -20,7 +20,6 @@ export default function PostForm({ locale }: { locale: Locale }) {
   const typeOptions: { value: ContentType; label: string; description: string }[] = [
     { value: "rao_vat", label: d.postForm.typeOptions.rao_vat.label, description: d.postForm.typeOptions.rao_vat.description },
     { value: "dich_vu", label: d.postForm.typeOptions.dich_vu.label, description: d.postForm.typeOptions.dich_vu.description },
-    { value: "dac_san", label: d.postForm.typeOptions.dac_san.label, description: d.postForm.typeOptions.dac_san.description },
   ];
   const [type, setType] = useState<ContentType>("rao_vat");
   const [categoryId, setCategoryId] = useState("");

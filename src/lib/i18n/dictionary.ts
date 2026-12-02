@@ -51,7 +51,7 @@ export const dictionary = {
       },
       cta: {
         title: "Bạn có tin muốn đăng tại Phan Rang?",
-        subtitle: "Đăng tin rao vặt, giới thiệu dịch vụ hoặc đặc sản của bạn — hoàn toàn miễn phí, duyệt nhanh trong 24h.",
+        subtitle: "Đăng tin rao vặt hoặc giới thiệu dịch vụ của bạn — hoàn toàn miễn phí, duyệt nhanh trong 24h.",
         button: "Đăng tin miễn phí ngay",
       },
     },
@@ -129,7 +129,6 @@ export const dictionary = {
       typeOptions: {
         rao_vat: { label: "Rao vặt", description: "Mua bán, cho thuê, tuyển dụng, thanh lý đồ dùng" },
         dich_vu: { label: "Dịch vụ", description: "Nhà hàng, khách sạn, tour, spa, vận chuyển" },
-        dac_san: { label: "Đặc sản", description: "Nho, táo, hải sản khô, rượu vang, ẩm thực" },
       },
       step1: "1. Chọn loại tin *",
       step2: "2. Chọn danh mục *",
@@ -266,7 +265,7 @@ export const dictionary = {
           {
             title: "1. Chọn loại tin và danh mục phù hợp",
             description:
-              "Vào trang \"Đăng tin miễn phí\", chọn loại tin (Rao vặt / Dịch vụ / Đặc sản) và danh mục cụ thể để tin đăng hiển thị đúng nơi người mua tìm kiếm.",
+              "Vào trang \"Đăng tin miễn phí\", chọn loại tin (Rao vặt / Dịch vụ) và danh mục cụ thể để tin đăng hiển thị đúng nơi người mua tìm kiếm.",
           },
           {
             title: "2. Viết tiêu đề & mô tả rõ ràng",
@@ -384,7 +383,7 @@ export const dictionary = {
     dangTinPage: {
       breadcrumb: "Đăng Tin Miễn Phí",
       heroTitle: "Đăng Tin Miễn Phí",
-      heroSubtitle: "Chia sẻ tin rao vặt, giới thiệu dịch vụ hoặc đặc sản của bạn đến cộng đồng Phan Rang - Ninh Thuận.",
+      heroSubtitle: "Chia sẻ tin rao vặt hoặc giới thiệu dịch vụ của bạn đến cộng đồng Phan Rang - Ninh Thuận.",
       benefits: [
         { title: "Hoàn toàn miễn phí", description: "Không mất phí đăng tin cho mọi loại tin đăng." },
         { title: "Duyệt nhanh trong 24h", description: "Đội ngũ kiểm duyệt xử lý tin đăng nhanh chóng." },
@@ -469,7 +468,7 @@ export const dictionary = {
       },
       cta: {
         title: "Have a listing for Phan Rang?",
-        subtitle: "Post classifieds, showcase your service or specialty — completely free, approved within 24 hours.",
+        subtitle: "Post classifieds or showcase your service — completely free, approved within 24 hours.",
         button: "Post for free now",
       },
     },
@@ -547,7 +546,6 @@ export const dictionary = {
       typeOptions: {
         rao_vat: { label: "Classifieds", description: "Buy, sell, rent, hire, or liquidate items" },
         dich_vu: { label: "Services", description: "Restaurants, hotels, tours, spas, transport" },
-        dac_san: { label: "Specialties", description: "Grapes, apples, dried seafood, wine, cuisine" },
       },
       step1: "1. Choose listing type *",
       step2: "2. Choose category *",
@@ -684,7 +682,7 @@ export const dictionary = {
           {
             title: "1. Choose the right listing type and category",
             description:
-              "Go to \"Post for free\", choose the listing type (Classifieds / Services / Specialties) and a specific category so your listing shows up where buyers are looking.",
+              "Go to \"Post for free\", choose the listing type (Classifieds / Services) and a specific category so your listing shows up where buyers are looking.",
           },
           {
             title: "2. Write a clear title & description",
@@ -802,7 +800,7 @@ export const dictionary = {
     dangTinPage: {
       breadcrumb: "Post for Free",
       heroTitle: "Post for Free",
-      heroSubtitle: "Share your classifieds, service, or specialty with the Phan Rang - Ninh Thuan community.",
+      heroSubtitle: "Share your classifieds or service with the Phan Rang - Ninh Thuan community.",
       benefits: [
         { title: "Completely free", description: "No fee to post any type of listing." },
         { title: "Approved within 24 hours", description: "Our moderation team processes listings quickly." },

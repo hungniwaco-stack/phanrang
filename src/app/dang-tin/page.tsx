@@ -7,7 +7,7 @@ import { getDictionary } from "@/lib/i18n/dictionary";
 
 export const metadata: Metadata = {
   title: "Đăng Tin Miễn Phí | hungniwaco.com",
-  description: "Đăng tin rao vặt, dịch vụ, đặc sản miễn phí tại Phan Rang - Ninh Thuận.",
+  description: "Đăng tin rao vặt, dịch vụ miễn phí tại Phan Rang - Ninh Thuận.",
 };
 
 export default async function DangTinPage() {
