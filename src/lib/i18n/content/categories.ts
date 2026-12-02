@@ -26,4 +26,5 @@ export const categoryTranslations: Record<string, string> = {
   "cat-dd-vanhoa": "Cham Heritage & Culture",
   "cat-dd-thiennhien": "Nature & Sand Dunes",
   "cat-dd-langnghe": "Traditional Craft Villages",
+  "cat-dd-congtrinh": "Landmarks, Buildings & Museums",
 };

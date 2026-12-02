@@ -38,6 +38,7 @@ export const categories: Category[] = [
   { id: "cat-dd-vanhoa", name: "Di tích & Văn hóa Chăm", slug: "di-tich-van-hoa-cham", type: "dia_danh", icon: "Landmark" },
   { id: "cat-dd-thiennhien", name: "Thiên nhiên & Đồi cát", slug: "thien-nhien-doi-cat", type: "dia_danh", icon: "Mountain" },
   { id: "cat-dd-langnghe", name: "Làng nghề truyền thống", slug: "lang-nghe-truyen-thong", type: "dia_danh", icon: "Hammer" },
+  { id: "cat-dd-congtrinh", name: "Di tích, công trình & bảo tàng", slug: "di-tich-cong-trinh-bao-tang", type: "dia_danh", icon: "Landmark" },
 ];
 
 export function getCategoriesByType(type: ContentType): Category[] {
