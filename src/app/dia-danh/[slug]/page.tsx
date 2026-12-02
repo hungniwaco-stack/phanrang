@@ -11,7 +11,7 @@ import StarRating from "@/components/StarRating";
 import ReviewList from "@/components/ReviewList";
 import { getPostBySlug, getPostsByType } from "@/lib/mock-data";
 import { formatDate } from "@/lib/format";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { breadcrumbListJsonLd } from "@/lib/seo";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -35,11 +35,27 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return { title: "Không tìm thấy địa danh" };
+  const image = post.images[0].startsWith("/") ? `${SITE_URL}${post.images[0]}` : post.images[0];
   return {
     title: `${post.title} | Cẩm Nang Địa Danh Phan Rang`,
     description: post.description,
     // Chỉ bài thật (đã kiểm chứng) được index; bài mẫu vẫn noindex.
     robots: post.verifiedAt ? { index: true, follow: true } : { index: false, follow: false },
+    // Bài thật: khai báo bài viết có người soạn + ngày để chia sẻ/AI hiểu đúng.
+    ...(post.verifiedAt
+      ? {
+          openGraph: {
+            type: "article" as const,
+            title: post.title,
+            description: post.description,
+            url: `${SITE_URL}/dia-danh/${post.slug}`,
+            images: [image],
+            publishedTime: post.publishedAt,
+            modifiedTime: post.verifiedAt,
+            authors: post.author ? [post.author] : undefined,
+          },
+        }
+      : {}),
   };
 }
 
@@ -142,6 +158,26 @@ export default async function DiaDanhDetailPage({
             : {}),
         }}
       />
+      {isReal && post.author && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: post.title,
+            description: post.description,
+            image: absoluteImage,
+            url: `${SITE_URL}/dia-danh/${post.slug}`,
+            mainEntityOfPage: `${SITE_URL}/dia-danh/${post.slug}`,
+            inLanguage: "vi",
+            datePublished: post.publishedAt ?? post.verifiedAt,
+            dateModified: post.verifiedAt,
+            author: { "@type": "Person", name: post.author },
+            publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+            about: { "@type": "TouristAttraction", name: post.title },
+            ...(post.sources?.length ? { citation: post.sources.map((s) => s.url) } : {}),
+          }}
+        />
+      )}
       <JsonLd
         data={breadcrumbListJsonLd(d.breadcrumbHome, [
           { name: d.listPages.diaDanh.breadcrumb, href: "/dia-danh" },

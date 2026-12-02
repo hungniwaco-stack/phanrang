@@ -22,7 +22,9 @@ const beVietnamPro = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Phan Rang Quê Hương Tôi | Khám phá & Dịch vụ",
-  description: "Cổng thông tin, dịch vụ và cẩm nang du lịch uy tín nhất tại Phan Rang, Ninh Thuận.",
+  description: "Cổng thông tin, dịch vụ và cẩm nang du lịch Phan Rang, Ninh Thuận.",
+  // Mỗi trang tự trỏ canonical về chính nó (bỏ query như ?q=, ?danh-muc=).
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "vi_VN",

@@ -31,7 +31,7 @@ export default async function Home() {
           "@type": "WebSite",
           name: SITE_NAME,
           url: SITE_URL,
-          description: "Cổng thông tin, dịch vụ và cẩm nang du lịch uy tín nhất tại Phan Rang, Ninh Thuận.",
+          description: "Cổng thông tin, dịch vụ và cẩm nang du lịch Phan Rang, Ninh Thuận.",
           potentialAction: {
             "@type": "SearchAction",
             target: `${SITE_URL}/tim-kiem?q={search_term_string}`,
